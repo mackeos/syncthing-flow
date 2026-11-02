@@ -1,0 +1,66 @@
+{
+  "availability": [
+    {
+      "id": "NMXIKVB-OBF5TV6-ZZGZYDE-KCQESJQ-6XYFBXZ-IT3KA2K-W2FITW3-OTLYTAB",
+      "fromTemporary": false
+    }
+  ],
+  "global": {
+    "blocksHash": "gF9VKpxP1FR2Fmju21BwzGV3NW0mYbEizgA98XIRXys=",
+    "deleted": false,
+    "ignored": false,
+    "invalid": false,
+    "localFlags": 0,
+    "modified": "2026-10-13T07:20:46.757649817Z",
+    "modifiedBy": "5TNUZSQ",
+    "mustRescan": false,
+    "name": "alpha.txt",
+    "noPermissions": false,
+    "numBlocks": 1,
+    "permissions": "0664",
+    "platform": {
+      "Unix": null,
+      "Windows": null,
+      "Linux": null,
+      "Darwin": null,
+      "FreeBSD": null,
+      "NetBSD": null
+    },
+    "previousBlocksHash": null,
+    "sequence": 3,
+    "size": 17,
+    "type": "FILE_INFO_TYPE_FILE",
+    "version": [
+      "5TNUZSQ:1791876052"
+    ]
+  },
+  "local": {
+    "blocksHash": "gF9VKpxP1FR2Fmju21BwzGV3NW0mYbEizgA98XIRXys=",
+    "deleted": false,
+    "ignored": false,
+    "invalid": false,
+    "localFlags": 0,
+    "modified": "2026-10-13T07:20:46.757649817Z",
+    "modifiedBy": "5TNUZSQ",
+    "mustRescan": false,
+    "name": "alpha.txt",
+    "noPermissions": false,
+    "numBlocks": 1,
+    "permissions": "0664",
+    "platform": {
+      "Unix": null,
+      "Windows": null,
+      "Linux": null,
+      "Darwin": null,
+      "FreeBSD": null,
+      "NetBSD": null
+    },
+    "previousBlocksHash": null,
+    "sequence": 3,
+    "size": 17,
+    "type": "FILE_INFO_TYPE_FILE",
+    "version": [
+      "5TNUZSQ:1791876052"
+    ]
+  }
+}

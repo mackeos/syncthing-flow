@@ -1,0 +1,67 @@
+{
+  "alloc": 4561744,
+  "connectionServiceStatus": {
+    "dynamic+https://relays.syncthing.net/endpoint": {
+      "error": null,
+      "lanAddresses": [
+        "relay://101.132.255.222:22067/?id=23SEV4I-CWJ2VR5-3JG4JNR-UDXZY47-R6ZRD7Z-EOQ7ADC-XEMHBKB-VOKQFAK"
+      ],
+      "wanAddresses": [
+        "relay://101.132.255.222:22067/?id=23SEV4I-CWJ2VR5-3JG4JNR-UDXZY47-R6ZRD7Z-EOQ7ADC-XEMHBKB-VOKQFAK"
+      ]
+    },
+    "quic://0.0.0.0:22000": {
+      "error": null,
+      "lanAddresses": [
+        "quic://0.0.0.0:22000"
+      ],
+      "wanAddresses": [
+        "quic://0.0.0.0:22000"
+      ]
+    },
+    "tcp://0.0.0.0:22000": {
+      "error": null,
+      "lanAddresses": [
+        "tcp://0.0.0.0:22000"
+      ],
+      "wanAddresses": [
+        "tcp://0.0.0.0:0",
+        "tcp://0.0.0.0:22000"
+      ]
+    }
+  },
+  "cpuPercent": 0,
+  "discoveryEnabled": true,
+  "discoveryErrors": {
+    "global@https://discovery-announce-v6.syncthing.net/v2/": "Post \"https://discovery-announce-v6.syncthing.net/v2/\": dial tcp [2a01:4f8:13b:27e3::2]:443: connect: network is unreachable"
+  },
+  "discoveryMethods": 5,
+  "discoveryStatus": {
+    "IPv4 local": {
+      "error": null
+    },
+    "IPv6 local": {
+      "error": null
+    },
+    "global@https://discovery-announce-v4.syncthing.net/v2/": {
+      "error": null
+    },
+    "global@https://discovery-announce-v6.syncthing.net/v2/": {
+      "error": "Post \"https://discovery-announce-v6.syncthing.net/v2/\": dial tcp [2a01:4f8:13b:27e3::2]:443: connect: network is unreachable"
+    },
+    "global@https://discovery-lookup.syncthing.net/v2/": {
+      "error": null
+    }
+  },
+  "goroutines": 81,
+  "guiAddressOverridden": false,
+  "guiAddressUsed": "127.0.0.1:8384",
+  "lastDialStatus": {},
+  "myID": "XUZ3SBO-GRXQ356-QUCOQJS-EGIZ77A-SFC2A6A-EFMWBPE-LMWFHSI-FBQUUAA",
+  "pathSeparator": "/",
+  "startTime": "2026-10-12T14:25:36Z",
+  "sys": 13539592,
+  "tilde": "/home/z",
+  "uptime": 43,
+  "urVersionMax": 3
+}

@@ -1,0 +1,70 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio build artifacts (redirected to /build by the template)
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/key.properties
+*.keystore
+*.jks
+key.properties
+!android/debug.keystore
+
+# Build outputs: milestone deliverables (APK/ZIP/checksums) are staged outside
+# the repo and must never be committed.
+dist/
+
+# Large engine binaries are tracked intentionally (MPL-2.0, engine v2.1.6,
+# provenance in native/PROVENANCE.md); each is ~30 MB, under GitHub's 100 MB
+# per-file limit. To rebuild them from source instead, run:
+#   native/build-syncthing.sh   (requires Go 1.27.1 + Android NDK r30)
+# and the tracked files in android/app/src/main/jniLibs/<abi>/ will be replaced.
+
+# Engine build scratch (created outside the repo by default)
+engine-build/
+
+# ---------------------------------------------------------------------------
+# Delivery docs (M3): the changelog, build-and-install guide,
+# and test report ship INSIDE the source zip but are NOT pushed to GitHub —
+# they are milestone-delivery artifacts, not project documentation. The
+# tracked engineering records live in docs/ (DECISIONS, MILESTONES,
+# REST-VERIFICATION) and native/PROVENANCE.md.
+/CHANGELOG.md
+/BUILD-AND-INSTALL.md
+/TEST-REPORT.md

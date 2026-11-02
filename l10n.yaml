@@ -1,0 +1,11 @@
+# Syncthing Flow localization pipeline (v1.10.0, WS2).
+#
+# The template ARB (app_en.arb) is the single source of truth for English
+# copy; every other <locale>.arb overrides a subset — missing keys fall back
+# to the template text (design rule: technical strings stay untranslated,
+# so app_fa.arb simply omits them). Generated AppLocalizations lands in
+# lib/l10n/ next to the ARBs (no synthetic package).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false

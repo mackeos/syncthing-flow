@@ -1,0 +1,139 @@
+name: syncthing_flow
+description: "Syncthing Flow — independent Android client for the Syncthing engine."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.18.1+32
+
+environment:
+  sdk: ^3.13.5
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  crypto: ^3.0.6
+
+  # v1.10.0 (WS2): localization. flutter_localizations ships the global
+  # Material/Widgets/Cupertino delegates; the app strings themselves live in
+  # lib/l10n/*.arb and compile through `flutter gen-l10n` (see l10n.yaml).
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # M3: pure-Dart QR encoder for the device-ID share card. The system share
+  # sheet is wired through our own platform channel (ACTION_SEND) — share_plus
+  # was evaluated and dropped: its 12.x line pulls in the jni/jni_flutter
+  # plugin chain, whose Android module declares a second NDK version and
+  # would force a full NDK download just to open a share sheet.
+  qr: ^3.0.2
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  mobile_scanner: ^7.4.2
+
+  # M6: appearance persistence (theme mode + palette picks, decision D23).
+  shared_preferences: ^2.3.2
+
+  # M6: icon system migration to HugeIcons (decision D27). The free
+  # stroke-rounded set (6,063 icons, MIT) renders as SVG via flutter_svg.
+  hugeicons: ^1.2.0
+  flutter_svg: ^2.0.10
+
+  # v1.9.0: About links (project site / GitHub). Evaluated against the same
+  # bar as share_plus in M3: url_launcher is a thin Activity-intent plugin
+  # with no NDK footprint.
+  url_launcher: ^6.3.1
+  webview_flutter: ^4.14.1
+
+  # v1.18.0: app lock — the device-credential gate.
+  # local_auth is the Flutter-blessed BiometricPrompt bridge (androidx
+  # biometric underneath): no NDK footprint, same bar as url_launcher in
+  # M3. biometricOnly=false lets the device's own PIN/pattern serve as the
+  # fallback, so the app never stores a custom secret.
+  local_auth: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # v1.10.0 (WS2): enable the gen-l10n pipeline (l10n.yaml points at
+  # lib/l10n/*.arb; generated AppLocalizations lands next to the ARBs).
+  generate: true
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # v1.9.0: full release history, rendered by the About > Changelog dialog.
+  assets:
+    - assets/CHANGELOG.md
+    - native/licenses/syncthing-engine-MPL-2.0.txt
+    - native/licenses/flutter-framework-BSD-3-Clause.txt
+    - native/licenses/go-runtime-BSD-3-Clause.txt
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # App typeface (v1.7.0): Onest, the Google-Fonts sans.
+  # Static weights instantiated from the OFL variable font so Flutter's
+  # FontWeight resolution is exact (500/600 everywhere, 700 for emphasis).
+  # v1.10.0 (WS5): Vazirmatn (OFL) — Persian/Arabic-script companion face,
+  # subset to the Arabic core + Persian extensions + Latin basics (~52 KB per
+  # weight). Installed as the global first fallback so Persian strings
+  # render in Vazirmatn while Latin keeps Onest; no per-locale theme switch.
+  fonts:
+    - family: Onest
+      fonts:
+        - asset: assets/fonts/Onest-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Onest-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Onest-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Onest-Bold.ttf
+          weight: 700
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Vazirmatn-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Vazirmatn-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700

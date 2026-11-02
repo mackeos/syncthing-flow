@@ -1,0 +1,16 @@
+Mozilla Public License Version 2.0
+==================================
+
+This project is licensed under the Mozilla Public License 2.0. The full license
+text is reproduced in `native/licenses/syncthing-engine-MPL-2.0.txt` and applies
+to this repository's source code identically (MPL-2.0).
+
+Copyright notice for this project's sources:
+
+  Copyright (c) 2026 the Syncthing Modern contributors.
+  SPDX-License-Identifier: MPL-2.0
+
+Files under `native/` that were derived from the upstream
+syncthing/syncthing-android build process are marked with their upstream
+references in comments and remain under MPL-2.0, as are the engine binaries
+they produce (upstream: Copyright the Syncthing Authors, MPL-2.0).

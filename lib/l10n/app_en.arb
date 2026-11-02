@@ -1,0 +1,1511 @@
+{
+  "@@locale": "en",
+  "navHome": "Home",
+  "navFolders": "Folders",
+  "navDevices": "Devices",
+  "navSettings": "Settings",
+  "commonCancel": "Cancel",
+  "commonClose": "Close",
+  "commonNoDetailReported": "No detail was reported.",
+  "commonOperationFailed": "{operation} failed",
+  "@commonOperationFailed": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "statusConnectingToEngine": "Connecting to engine…",
+  "statusStarting": "Starting…",
+  "statusEngineDisabled": "Engine disabled",
+  "statusEngineNeedsAttention": "Engine needs attention",
+  "statusReadingEngineState": "Reading engine state…",
+  "statusIndexingFolders": "Indexing folders",
+  "statusSyncing": "Syncing",
+  "statusWaitingForChanges": "Waiting for changes",
+  "statusWaitingToConnect": "Waiting to connect",
+  "statusNoFoldersYet": "No folders yet",
+  "statusUpToDate": "Up to date",
+  "devicePauseAllTitle": "Pause all devices?",
+  "deviceResumeAllTitle": "Resume all devices?",
+  "devicePauseAllMessage": "Stops all transfer with every known device until resumed. Folder data on disk is untouched.",
+  "deviceResumeAllMessage": "Resumes synchronization with every paused device.",
+  "devicePauseAllConfirm": "Pause all",
+  "deviceResumeAllConfirm": "Resume all",
+  "devicePausingOperation": "Pausing devices",
+  "deviceResumingOperation": "Resuming devices",
+  "deviceAllPaused": "All devices paused.",
+  "deviceAllResumed": "All devices resumed.",
+  "deviceManageDisabledHint": "Start the engine (Status tab) and wait for the REST connection before managing devices.",
+  "deviceRemoveTitle": "Remove device \"{name}\"?",
+  "@deviceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceRemoveMessage": "This device is removed from Syncthing on THIS device only: folders shared with it stop syncing to it. Files on either device are NOT deleted, and the other device keeps syncing with its other peers.",
+  "deviceRemoveAction": "Remove device",
+  "deviceRemovingOperation": "Removing device",
+  "deviceIgnorePairingTitle": "Ignore pairing request?",
+  "deviceIgnorePairingMessage": "Ignores the request from \"{name}\". The device can try again later; ignoring does not notify it.",
+  "@deviceIgnorePairingMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceIgnoreAction": "Ignore",
+  "deviceIgnoringOperation": "Ignoring request",
+  "deviceUpdatingOperation": "Updating device",
+  "deviceScreenTitle": "Devices",
+  "deviceActionsTooltip": "Device actions",
+  "devicePauseAllMenu": "Pause all devices",
+  "deviceResumeAllMenu": "Resume all devices",
+  "deviceAddAction": "Add device",
+  "deviceLoadErrorTitle": "Cannot read devices",
+  "deviceThisDeviceSection": "This device",
+  "deviceIncomingRequestsSection": "Incoming pairing requests",
+  "deviceKnownDevicesSection": "Known devices",
+  "deviceEmptyState": "No other devices yet. Add a device by its ID to pair, or wait for an incoming request after sharing this device ID.",
+  "deviceLocalCardTitle": "Syncthing Flow on this phone",
+  "deviceIdCopied": "Device ID copied.",
+  "deviceCopyAction": "Copy",
+  "deviceHideQr": "Hide QR",
+  "deviceShowQr": "Show QR",
+  "deviceShareText": "My Syncthing device ID: {deviceId}",
+  "@deviceShareText": {
+    "placeholders": {
+      "deviceId": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceSharingOperation": "Sharing device ID",
+  "deviceShareAction": "Share",
+  "deviceQrHint": "Let the other device scan this (or share your ID).",
+  "deviceQrFailed": "QR failed: {error}",
+  "@deviceQrFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceFromAddress": "From {address}",
+  "@deviceFromAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairAcceptAction": "Accept",
+  "deviceStatusPaused": "paused",
+  "deviceStatusConnected": "connected",
+  "deviceStatusDisconnected": "disconnected",
+  "deviceViaAddress": "via {address}",
+  "@deviceViaAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceIntroducerTag": "introducer",
+  "deviceResumeTooltip": "Resume device",
+  "devicePauseTooltip": "Pause device",
+  "deviceFormEditTitle": "Edit device",
+  "deviceFormAcceptingPairing": "Accepting the pairing request from \"{name}\".",
+  "@deviceFormAcceptingPairing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceFormFieldId": "Device ID",
+  "deviceFormFieldIdHelper": "56 characters, e.g. ABCDEFG-7 digits…",
+  "deviceIdRequired": "Device ID is required.",
+  "deviceScanQrTooltip": "Scan a QR code",
+  "deviceFormFieldName": "Name",
+  "deviceFormFieldNameHint": "e.g. Laptop",
+  "deviceFormFieldAddresses": "Addresses",
+  "deviceFormFieldAddressesHelper": "Comma separated. \"dynamic\" discovers automatically.",
+  "deviceFormFieldCompression": "Compression",
+  "deviceCompressionMetadataOnly": "Metadata only",
+  "deviceCompressionAll": "All data",
+  "deviceCompressionOff": "Off",
+  "deviceIntroducerTitle": "Introducer",
+  "deviceIntroducerSubtitle": "This device may introduce us to other devices it knows.",
+  "deviceAutoAcceptTitle": "Always accept folders",
+  "deviceAutoAcceptSubtitle": "Folders shared by this device are accepted automatically, without asking (engine autoAcceptFolders).",
+  "deviceFormSaveChanges": "Save changes",
+  "deviceSavingOperation": "Saving device",
+  "deviceAddingOperation": "Adding device",
+  "detailResumingFolderOperation": "Resuming folder",
+  "detailPausingFolderOperation": "Pausing folder",
+  "detailRemoveFolderTitle": "Remove folder \"{name}\"?",
+  "@detailRemoveFolderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailRemoveFolderMessage": "The folder is removed from Syncthing on THIS device only: this device stops sharing and syncing it, and other devices keep their copies. The files currently in \"{path}\" are NOT deleted.",
+  "@detailRemoveFolderMessage": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "detailRemoveFolderAction": "Remove folder",
+  "detailRemovingFolderOperation": "Removing folder",
+  "detailFolderRemovedTitle": "Folder removed",
+  "detailFolderRemovedMessage": "This folder is no longer part of the configuration.",
+  "detailResumeFolderTooltip": "Resume folder",
+  "detailPauseFolderTooltip": "Pause folder",
+  "detailEditFolderTooltip": "Edit folder",
+  "detailEngineInactiveTitle": "Engine not active",
+  "detailEngineInactiveMessage": "Start the engine on the Status tab to browse this folder, inspect conflicts, and run sync operations.",
+  "detailFilesReportedLabel": "Files reported by the engine for this directory:",
+  "detailTypeSendOnly": "send only",
+  "detailTypeReceiveOnly": "receive only",
+  "detailTypeSendReceive": "send & receive",
+  "detailPausedTag": "paused",
+  "detailNotSharedTag": "not shared",
+  "detailSharedWithCount": "shared with {count} device(s)",
+  "@detailSharedWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailSyncStateLabel": "Sync state: {state}",
+  "@detailSyncStateLabel": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "detailStateNotRead": "not read yet",
+  "detailPausedChip": "PAUSED",
+  "detailFilesCount": "{inSync} / {total} files",
+  "@detailFilesCount": {
+    "placeholders": {
+      "inSync": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "detailWaitingForRead": "Waiting for the next dashboard read…",
+  "detailSyncProgressSemantics": "Folder sync progress {percent} percent",
+  "@detailSyncProgressSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "detailProgressInSync": "{done} of {total} in sync with the global set",
+  "@detailProgressInSync": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "detailProgressRemaining": " · {bytes} remaining",
+  "@detailProgressRemaining": {
+    "placeholders": {
+      "bytes": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPullErrors": "{count} file(s) failed to pull — see Folder errors.",
+  "@detailPullErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailReceiveOnlyNote": "This receive-only folder has {count} locally changed file(s) ({bytes}). Revert discards them.",
+  "@detailReceiveOnlyNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "bytes": {
+        "type": "String"
+      }
+    }
+  },
+  "detailSendOnlyNote": "Send-only: this device never applies remote changes. Use Override to publish local changes to peers.",
+  "detailRescanAction": "Rescan",
+  "detailIgnorePatternsButton": "Ignore patterns",
+  "detailFolderErrorsTitle": "Folder errors",
+  "detailOverrideAction": "Override",
+  "detailOverrideDialogTitle": "Override this folder?",
+  "detailOverrideDialogMessage": "This folder is send-only. Override publishes THIS device''s current local state as the global state: peers will adopt these files and versions, and remote changes that were never overridden are superseded. The engine performs the override after you confirm.",
+  "detailRevertAction": "Revert",
+  "detailRevertDialogTitle": "Revert this folder?",
+  "detailRevertDialogMessage": "This receive-only folder has {count} locally changed file(s). Revert discards the local changes and restores the global state — locally edited content that was never synced elsewhere is lost. The engine performs the revert after you confirm.",
+  "@detailRevertDialogMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailRescanAccepted": "Rescan accepted by the engine — the index updates as the scan completes.",
+  "detailOverrideRequested": "Override requested — the engine is publishing the local state; dashboard counters update as it completes.",
+  "detailRevertCompleted": "Revert completed — the folder reports no local changes anymore.",
+  "detailNoFileErrors": "The engine reports no per-file errors for this folder. (Errors also clear when the affected file syncs successfully.)",
+  "detailReadFailed": "Read failed.",
+  "detailBreadcrumbRoot": "Root",
+  "detailConflictsBanner": "{count, plural, one{{count} conflict copy in this directory} other{{count} conflict copies in this directory}}",
+  "@detailConflictsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailConflictsSubtitle": "Conflict copies appear when the same file changed on two devices. Both versions are kept — merge manually, then remove the copies.",
+  "detailOnlyConflictsChip": "Only conflicts",
+  "detailOpeningRoot": "Opening the folder root…",
+  "detailListingErrorFallback": "The listing could not be read.",
+  "detailRetryAction": "Retry",
+  "detailNoConflictsInListing": "No conflict copies in the current listing.",
+  "detailEngineNoEntries": "The engine reports no entries for this directory yet. The global index can take a few seconds to catch up with recent changes — or the directory is genuinely empty.",
+  "detailRefreshAction": "Refresh",
+  "detailEntryFolderSemantics": "Folder",
+  "detailEntryFileSemantics": "File",
+  "detailSymlinkTag": "symlink (not synced)",
+  "detailSymlinkOperation": "Symlink entry",
+  "detailSymlinkMessage": "Symlinks are not synchronized by Syncthing — only the link itself would (optionally) be recorded. There is no file content to inspect.",
+  "detailModifiedAt": "modified {time}",
+  "@detailModifiedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detailConflictCopyNote": "This is a conflict copy: the same file changed on two devices before they could sync. Keep the version you need and remove the other — both are normal files in the folder.",
+  "detailGlobalVersionLabel": "Global version",
+  "detailLocalVersionLabel": "Local version",
+  "detailSyncStateRowLabel": "Sync state",
+  "detailSyncStateInSync": "Local matches the global version",
+  "detailSyncStateDiffers": "Local differs from the global version",
+  "detailSyncStateNotGlobal": "Not part of the global set (or deleted)",
+  "detailAvailableFromLabel": "Available from",
+  "detailNoAvailability": "no other device can currently serve this file",
+  "detailVersionDeleted": "deleted",
+  "detailVersionIgnored": "ignored",
+  "detailVersionInvalid": "invalid",
+  "detailVersionInfo": "{size}, modified {time}",
+  "@detailVersionInfo": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detailVersionModifiedBy": " by {by}",
+  "@detailVersionModifiedBy": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "detailUnknownTime": "unknown time",
+  "fvisReadError": "READ ERROR",
+  "fvisPaused": "PAUSED",
+  "fvisNoData": "NO DATA",
+  "fvisInvalid": "INVALID",
+  "fvisError": "ERROR",
+  "fvisUpToDate": "UP TO DATE",
+  "fvisSyncing": "SYNCING",
+  "fvisScanning": "SCANNING",
+  "folderStartEngineHint": "Start the engine (Status tab) and wait for the REST connection before managing folders.",
+  "folderOpGrantStorageAccess": "Granting storage access",
+  "folderAllFilesAccessHint": "Enable \"All files access\" for Syncthing Flow in the system page, then come back and pick the folder again.",
+  "folderStorageDialogTitle": "Storage access needed",
+  "folderStorageDialogMessage": "The sync engine needs read/write access to the folder you pick. Android requires \"All files access\" for Syncthing Flow. Grant it now?",
+  "folderOpenSettings": "Open settings",
+  "folderRemoveConfirmTitle": "Remove folder \"{label}\"?",
+  "@folderRemoveConfirmTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "folderRemoveConfirmMessage": "The folder is removed from Syncthing on THIS device only: this device stops sharing and syncing it, and other devices keep their copies. The files currently in \"{path}\" are NOT deleted.",
+  "@folderRemoveConfirmMessage": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "folderConfirmRemove": "Remove folder",
+  "folderOpRemove": "Removing folder",
+  "folderOpUpdate": "Updating folder",
+  "folderIgnoreOfferTitle": "Ignore folder offer?",
+  "folderIgnoreOfferMessage": "Ignores the \"{label}\" folder shared by this device. The offering device is notified and will not re-offer it; you can still accept a new offer later.",
+  "@folderIgnoreOfferMessage": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "folderIgnore": "Ignore",
+  "folderOpIgnoreOffer": "Ignoring offer",
+  "folderTitle": "Folders",
+  "folderAddButton": "Add folder",
+  "folderLoadErrorTitle": "Cannot read folders",
+  "folderEmptyHintManage": "Add a folder to start syncing. You will pick its location with the system picker.",
+  "folderEmptyHintStartEngine": "The engine is not managing folders yet — start it first.",
+  "folderOffersHeader": "Incoming folder offers",
+  "folderSyncingHeader": "Syncing folders",
+  "folderNoneConfigured": "No folders configured yet.",
+  "folderEmptyTitle": "No folders yet",
+  "folderOfferCardTitle": "\"{title}\" (id: {id})",
+  "@folderOfferCardTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "folderOfferedBy": "Offered by {device}…",
+  "@folderOfferedBy": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "folderAccept": "Accept",
+  "folderTypeSendOnly": "send only",
+  "folderTypeReceiveOnly": "receive only",
+  "folderTypeSendReceive": "send & receive",
+  "folderPullErrorsBadge": "{count} errors",
+  "@folderPullErrorsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "folderBytesOf": "{done} of {total}",
+  "@folderBytesOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "folderFilesCount": "{done} / {total} {count, plural, one{file} other{files}}",
+  "@folderFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "folderPausedLabel": "paused",
+  "folderNotShared": "not shared",
+  "folderSharedWith": "shared with {devices}",
+  "@folderSharedWith": {
+    "placeholders": {
+      "devices": {
+        "type": "String"
+      }
+    }
+  },
+  "folderTooltipEdit": "Edit folder",
+  "folderTooltipResume": "Resume folder",
+  "folderTooltipPause": "Pause folder",
+  "folderTooltipRemove": "Remove folder",
+  "folderFormEditTitle": "Edit folder",
+  "folderFormAddTitle": "Add folder",
+  "folderAcceptOfferNote": "Accepting the folder offer \"{name}\" from {device}… — the folder ID is fixed by the offer.",
+  "@folderAcceptOfferNote": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "folderFieldLabel": "Label",
+  "folderFieldLabelHint": "e.g. Photos",
+  "folderFieldId": "Folder ID",
+  "folderFieldIdHelperFixed": "Fixed for existing folders",
+  "folderFieldIdHelperUnique": "Unique, lowercase letters/digits/dashes",
+  "folderIdRegenerate": "Generate a new random folder ID",
+  "folderFieldLocationFixed": "Location (fixed)",
+  "folderFieldLocationFixedHelper": "The path of an existing folder cannot be changed here.",
+  "folderFieldLocation": "Location on this device",
+  "folderFieldLocationHelper": "Pick a directory via the button or type an absolute path.",
+  "folderAppStorageHelper": "App storage (no permissions needed): {dir}",
+  "@folderAppStorageHelper": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "folderPickButton": "Choose location…",
+  "folderUseAppStorageButton": "Use app storage",
+  "folderSegmentSendReceive": "Send & receive",
+  "folderSegmentSendOnly": "Send only",
+  "folderSegmentReceiveOnly": "Receive only",
+  "folderWatchTitle": "Watch for changes",
+  "folderWatchSubtitle": "Near-realtime syncing via filesystem watching",
+  "folderShareHeader": "Share with devices",
+  "folderNoDevicesHint": "No other devices configured yet. Add one on the Devices tab to sync this folder with it.",
+  "folderFormSave": "Save changes",
+  "folderFormCreate": "Create folder",
+  "folderErrorIdRequired": "Folder ID is required.",
+  "folderErrorPickLocation": "Pick a location for the folder.",
+  "folderErrorIdInUse": "Folder ID \"{id}\" is already in use.",
+  "@folderErrorIdInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "folderOpSaveFolder": "Saving folder",
+  "folderOpCreateFolder": "Creating folder",
+  "ignoreTitle": "Ignore patterns",
+  "ignoreSaveTooltip": "Save patterns",
+  "ignoreIntro": "One pattern per line, saved to the folder''s .stignore. Patterns are shared between devices. Examples:",
+  "ignoreAppendTooltip": "Append {pattern} to the patterns",
+  "@ignoreAppendTooltip": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreReadFailed": "Read failed.",
+  "ignoreRetry": "Retry",
+  "ignoreEmptyHint": "No .stignore exists yet — enter patterns to create one",
+  "ignorePatternsLabel": "Patterns (one per line)",
+  "ignoreSave": "Save",
+  "ignoreExpandedToggle": "Engine-expanded ({count} patterns)",
+  "@ignoreExpandedToggle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ignoreEngineError": "Engine pattern error: {error}",
+  "@ignoreEngineError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreExpandedExplainer": "What the engine expands your patterns to (read-only, from the engine):",
+  "ignoreOperationSave": "Saving ignore patterns",
+  "ignoreSavedWithEngineError": "Saved — the engine reports a pattern problem: {error}",
+  "@ignoreSavedWithEngineError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreSaved": "Ignore patterns saved. New patterns apply on the next scan (use Rescan to apply immediately).",
+  "qrScreenTitle": "Scan device QR",
+  "qrToggleTorchTooltip": "Toggle torch",
+  "qrScanHint": "Point the camera at the other device''s QR code (Status tab → device card, or the Web GUI).",
+  "qrPermissionDenied": "Camera access was denied. The scanner needs the camera to read QR codes — nothing is recorded or uploaded. You can grant access below, or type the device ID manually instead.",
+  "qrScannerFailed": "The scanner could not start: {error} ({detail}).",
+  "@qrScannerFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "qrNoFurtherDetail": "no further detail",
+  "qrTryAgain": "Try again",
+  "qrClose": "Close",
+  "settingsTitle": "Settings",
+  "settingsSyncthingSectionTitle": "Syncthing settings",
+  "settingsSyncthingSectionBody": "Device name, discovery, relays, NAT traversal and transfer limits — configured natively, saved straight to the engine. A raw JSON editor covers every option Syncthing has.",
+  "settingsOpenSyncthingSettings": "Open Syncthing settings",
+  "settingsHelpSectionTitle": "Help & technical",
+  "settingsTroubleshootButton": "Troubleshoot",
+  "settingsDiagnosticsButton": "Diagnostics",
+  "settingsBuildIdentityTitle": "Build identity",
+  "settingsUiBuildLabel": "UI build",
+  "settingsApkBuildLabel": "APK build",
+  "settingsApkBuildValue": "v{version} (build {build})",
+  "@settingsApkBuildValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsApkBuildMismatch": "  — MISMATCH: stale APK",
+  "settingsEngineSectionTitle": "Engine",
+  "settingsVersionLabel": "Version",
+  "settingsReading": "reading…",
+  "settingsStartEngineToRead": "start the engine to read",
+  "settingsEngineVersionValue": "{version} \"{codename}\"",
+  "@settingsEngineVersionValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "codename": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPinnedLabel": "Pinned",
+  "settingsAbiLabel": "ABI",
+  "settingsBinaryLabel": "Binary",
+  "settingsDataDirLabel": "Data dir",
+  "settingsThisDeviceTitle": "This device",
+  "settingsDeviceIdLabel": "Device ID",
+  "settingsSyncOverviewTitle": "Sync overview",
+  "settingsStartEngineToReadConfig": "Start the engine to read the live configuration.",
+  "settingsFoldersLabel": "Folders",
+  "settingsRemoteDevicesLabel": "Remote devices",
+  "settingsSyncReadErrors": "Some live reads failed — see the dashboard for details.",
+  "settingsBackgroundTitle": "Background",
+  "settingsBackgroundExplainer": "While the engine runs, a persistent foreground service keeps it alive and its notification truthful. The engine restarts itself if it stops responding (bounded retries), and resumes after a reboot or app update when it was running before. If the system still stops it, exempting the app from battery optimizations (next row) tells Android to leave the synchronization alone.",
+  "settingsWebGuiTitle": "Web GUI",
+  "settingsWebGuiStateError": "Web GUI unavailable: {error}",
+  "@settingsWebGuiStateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsWebGuiExplainer": "The engine ships its own web interface on this device. This opens it in your EXTERNAL browser — the app itself stays native, and your API key is never placed in the link. The browser will show the engine''s self-signed-certificate warning (expected).",
+  "settingsAddressLabel": "Address",
+  "settingsOpenInBrowser": "Open in browser",
+  "settingsStartEngineFirst": "Start the engine first",
+  "settingsBackupRestoreTitle": "Backup & restore",
+  "settingsBackupExplainer": "A backup contains the engine configuration AND this device''s identity (config.xml, certificates, private key). Restoring one replaces the whole configuration — always confirmed first, with a safety copy of the current files kept before anything is overwritten.",
+  "settingsWorking": "Working…",
+  "settingsExportButton": "Export configuration",
+  "settingsImportButton": "Import a backup",
+  "settingsNothingToExport": "Nothing to export yet: the engine configuration is created on first start.",
+  "settingsNotificationsTitle": "Notifications",
+  "settingsPermissionStateError": "Permission state unavailable: {error}",
+  "@settingsPermissionStateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPermissionGrantedPre33": "Granted (Android {sdkInt} — no runtime permission needed)",
+  "@settingsPermissionGrantedPre33": {
+    "placeholders": {
+      "sdkInt": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPermissionGranted": "Granted",
+  "settingsPermissionDenied": "Denied — background notifications are hidden; the engine still runs",
+  "settingsPermissionAskFailed": "Could not ask: {error}",
+  "@settingsPermissionAskFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPermissionNotAsked": "Not asked yet",
+  "settingsAsking": "Asking…",
+  "settingsAskForPermission": "Ask for permission",
+  "settingsStorageTitle": "Storage",
+  "settingsStorageStateError": "Storage state unavailable: {error}",
+  "@settingsStorageStateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsStorageGranted": "Granted — the engine can sync shared folders anywhere",
+  "settingsStorageNotGranted": "Not granted — pick folders in app storage, or grant access",
+  "settingsAppStorageLabel": "App storage",
+  "settingsGrantStorage": "Grant storage access",
+  "settingsRetry": "Retry",
+  "settingsAboutTitle": "About",
+  "settingsAboutTagline": "An independent Syncthing client for Android",
+  "settingsAboutEngineVersion": "Engine: Syncthing {version}",
+  "@settingsAboutEngineVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsChangelogButton": "Changelog",
+  "settingsGitHubButton": "GitHub",
+  "settingsMackeosButton": "mackeos.com",
+  "settingsLicenseAppVersion": "{version} (build {build})",
+  "@settingsLicenseAppVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLicensesButton": "Licenses",
+  "settingsAboutLegal": "© 2026 mackeos — Syncthing Flow is an independent client for the Syncthing engine. It is not affiliated with or endorsed by the Syncthing project. The embedded engine is unmodified Syncthing v{engine}, licensed under MPL-2.0.",
+  "@settingsAboutLegal": {
+    "placeholders": {
+      "engine": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOperationBattery": "Battery optimization",
+  "settingsBatteryStateError": "Battery-optimization state unavailable: {error}",
+  "@settingsBatteryStateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBatteryExempted": "Exempted — Android will not aggressively stop synchronization",
+  "settingsBatteryOptimized": "Optimized — Android MAY stop the engine under battery pressure",
+  "settingsOpenBatterySettings": "Open battery settings",
+  "settingsRequestExemption": "Request exemption",
+  "settingsWebGuiConfirmTitle": "Open the Web GUI in your browser?",
+  "settingsWebGuiConfirmMessage": "Opens {url} in your device browser (the engine''s own web interface — not part of this app).\n\nThe browser will warn about an untrusted certificate: the engine uses a self-signed HTTPS certificate that this app pins. This is expected for a local address; accept it in the browser to continue. The API key is never placed in the link.",
+  "@settingsWebGuiConfirmMessage": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsWebGuiConfirmOpen": "Open browser",
+  "settingsOperationOpenWebGui": "Opening the Web GUI",
+  "settingsWebGuiNotOpened": "The browser did not open.",
+  "settingsExportConfirmTitle": "Export the engine configuration?",
+  "settingsExportConfirmMessage": "Writes the engine''s configuration and identity (config.xml, certificates, private key) to a file you choose.\n\nThe file contains the engine''s API key and private identity key — keep it private. Do not share it like you share a device ID.",
+  "settingsExportConfirmAction": "Choose location",
+  "settingsBackupWritten": "Backup written: {count} entries, {size} KB.",
+  "@settingsBackupWritten": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOperationExportConfig": "Exporting configuration",
+  "settingsOperationImportConfig": "Importing configuration",
+  "settingsImportNotABackup": "The selected file is not a Syncthing Flow configuration backup (no config.xml inside).",
+  "settingsImportConfirmTitle": "Replace the engine configuration?",
+  "settingsImportConfirmMessage": "This backup holds {deviceCount} device(s) and {folderCount} folder(s).\n\nImporting REPLACES the entire engine configuration AND this device''s identity: the device ID changes, existing peers must re-approve this device, and folder paths must exist on this device. Your current configuration is kept as a safety copy first. This cannot be applied while the engine is running.{runningWarning}",
+  "@settingsImportConfirmMessage": {
+    "placeholders": {
+      "deviceCount": {
+        "type": "int"
+      },
+      "folderCount": {
+        "type": "int"
+      },
+      "runningWarning": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsImportEngineRunningWarning": "\n\nThe engine is currently RUNNING — you will be asked to stop it first.",
+  "settingsImportConfirmAction": "Import and replace",
+  "settingsStopToImportTitle": "Stop the engine to import?",
+  "settingsStopToImportMessage": "The configuration can only be replaced while the engine is stopped. Stop the engine now and import? (After the import the engine stays stopped until you start it again.)",
+  "settingsStopToImportAction": "Stop engine and import",
+  "settingsImportTimeoutError": "The engine did not reach a stopped state in time; nothing was imported. Try again once the engine shows stopped.",
+  "settingsImportedTitle": "Configuration imported",
+  "settingsImportedBody": "The engine configuration was replaced. The previous files are kept in a pre-import-backup folder inside the app''s data directory.\n\nThe engine is stopped — start it from the Status tab. If it was synced with other devices, they need to re-approve this device''s new ID (shown on the Status tab).",
+  "settingsUnderstood": "Understood",
+  "settingsOperationOpenLink": "Opening the link",
+  "settingsOpenLinkError": "No app could open {uri}.",
+  "@settingsOpenLinkError": {
+    "placeholders": {
+      "uri": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCopyTooltip": "Copy {label}",
+  "@settingsCopyTooltip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCopied": "{label} copied",
+  "@settingsCopied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAppearanceTitle": "Appearance",
+  "settingsThemeLabel": "Theme",
+  "settingsThemeFollowSystem": "Follow system",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsColorsDark": "Colors (dark theme)",
+  "settingsColorsLight": "Colors (light theme)",
+  "settingsColorsHelperDark": "Used when the dark theme is active",
+  "settingsColorsHelperLight": "Used when the light theme is active",
+  "settingsLauncherLabel": "Launcher icon",
+  "settingsLauncherHelper": "Node Ring finish on your home screen; some launchers refresh after a short delay",
+  "settingsAppearanceNote": "Colors apply instantly; the launcher icon switch may take a moment to appear on some devices.",
+  "homeStartEngineToReadDeviceId": "Start the engine to read this device ID.",
+  "homeStartEngineToRescan": "Start the engine and wait for the folder list to rescan.",
+  "homeRescanRequested": "Rescan requested for {count} folder(s).",
+  "@homeRescanRequested": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTooltipMyDeviceId": "My device ID (QR)",
+  "homeRecentActivity": "Recent activity",
+  "homeTooltipConnectionDetails": "Connection details",
+  "homeTooltipRescanAll": "Rescan all folders",
+  "homeStartupFailed": "Startup failed",
+  "homeEngineStatusSemantics": "Engine status: {status}",
+  "@homeEngineStatusSemantics": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSemanticsOpenConnections": "Open connection details",
+  "homeDownloadLabel": "DOWNLOAD",
+  "homeUploadLabel": "UPLOAD",
+  "homeRateSemantics": "{label} rate {rate}, total {total}",
+  "@homeRateSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUnknown": "unknown",
+  "homeTotalMissing": "total —",
+  "homeTotalBytes": "total {total}",
+  "@homeTotalBytes": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUptimeLabel": "UPTIME",
+  "homeSinceEngineStart": "since engine start",
+  "homeUptimeUnknownTooltip": "Uptime unknown — start the engine.",
+  "homeUptimeStartedTooltip": "Engine started {startTime} · up {uptime}",
+  "@homeUptimeStartedTooltip": {
+    "placeholders": {
+      "startTime": {
+        "type": "String"
+      },
+      "uptime": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUptimeSemantics": "Engine uptime {value}",
+  "@homeUptimeSemantics": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSemanticsStartEngine": "Start engine",
+  "homeStart": "Start",
+  "homeSemanticsStopEngine": "Stop engine",
+  "homeStop": "Stop",
+  "homeSemanticsRestartEngine": "Restart engine",
+  "homeRestart": "Restart",
+  "homeStartEngineForActivity": "Start the engine to see live activity.",
+  "homeWaitingForEvents": "Waiting for engine events…",
+  "homeDeviceIdTitle": "Device ID",
+  "homeQrHint": "Let the other device scan this (or share your ID).",
+  "homeDeviceIdCopied": "Device ID copied.",
+  "homeCopy": "Copy",
+  "homeShareMyDeviceId": "My Syncthing device ID: {id}",
+  "@homeShareMyDeviceId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOpSharingDeviceId": "Sharing device ID",
+  "homeShare": "Share",
+  "homeRunningVersion": "Running {version}",
+  "@homeRunningVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "homeErrorOccurredOn": "Error occurred on {version}",
+  "@homeErrorOccurredOn": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHideDetails": "Hide details",
+  "homeViewDetails": "View details",
+  "homeRetry": "Retry",
+  "homeOnboardingWelcome": "Welcome to Syncthing Flow",
+  "homeOnboardingIntro": "This app runs the real Syncthing synchronization engine on your device. On first start it creates a unique engine identity (device ID) and a private configuration in this app''s storage. Nothing is uploaded anywhere: synchronization only happens with devices you explicitly pair later.",
+  "homeOnboardingNotifications": "On Android 13+ the app will ask whether to allow notifications. The engine runs either way — the notification keeps the synchronization visible and protected in the background.",
+  "homeOnboardingIdentityNote": "The identity is generated only when you press the button below — nothing is created until then.",
+  "homeOnboardingCreating": "Creating configuration…",
+  "homeOnboardingCreate": "Create engine configuration",
+  "homeStateWaitingRest": "Waiting for the engine REST API to answer…",
+  "homeStateStoppedExitCode": "Engine stopped (exit code {exitCode}). Configuration preserved.",
+  "@homeStateStoppedExitCode": {
+    "placeholders": {
+      "exitCode": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStateStopped": "Engine stopped. Configuration preserved.",
+  "homeStateUnknownError": "Unknown engine error.",
+  "homeStateInitializing": "Initializing…",
+  "syncsetTitle": "Syncthing settings",
+  "syncsetThisDeviceTitle": "This device",
+  "syncsetDeviceNameLabel": "Device name",
+  "syncsetDeviceNameHelper": "Shown to other devices you sync with. Saved separately and broadcast to all peers.",
+  "syncsetSaving": "Saving…",
+  "syncsetSaveName": "Save name",
+  "syncsetDiscoveryTitle": "Discovery & connections",
+  "syncsetGlobalDiscoveryLabel": "Global discovery",
+  "syncsetGlobalDiscoveryHint": "Announce this device to Syncthing''s global discovery network so peers can find it behind NAT.",
+  "syncsetLocalDiscoveryLabel": "Local discovery",
+  "syncsetLocalDiscoveryHint": "Broadcast on the local network to find nearby devices without any infrastructure.",
+  "syncsetRelaysLabel": "Relays",
+  "syncsetRelaysHint": "Allow connecting through relay servers when a direct connection is impossible.",
+  "syncsetNatLabel": "NAT traversal (UPnP)",
+  "syncsetNatHint": "Ask the router to open a port automatically (UPnP / NAT-PMP).",
+  "syncsetLimitLanLabel": "Limit bandwidth in LAN",
+  "syncsetLimitLanHint": "Apply the transfer limits below to local-network devices too (they are exempt by default).",
+  "syncsetListenLabel": "Listen addresses",
+  "syncsetBandwidthTitle": "Bandwidth",
+  "syncsetMaxSendLabel": "Max send KiB/s",
+  "syncsetMaxRecvLabel": "Max receive KiB/s",
+  "syncsetUnlimitedHelper": "0 = unlimited",
+  "syncsetFolderOffersTitle": "Folder offers",
+  "syncsetShareBackLabel": "Share back with folder owner",
+  "syncsetShareBackHint": "When you accept a folder offer, the offering device is pre-checked in the share list — the folder is shared back automatically, like the official Syncthing client.",
+  "syncsetApplying": "Applying…",
+  "syncsetApplyConnectionSettings": "Apply connection settings",
+  "syncsetOperationSaveDeviceName": "Saving the device name",
+  "syncsetNameEmptyError": "The device name cannot be empty.",
+  "syncsetNameSaved": "Device name saved — visible to all peers.",
+  "syncsetOperationApplySettings": "Applying settings",
+  "syncsetSavedRestartRequired": "Saved. The engine needs a restart to apply everything.",
+  "syncsetSavedApplied": "Settings saved and applied.",
+  "syncsetInvalidJson": "Invalid JSON: {message}",
+  "@syncsetInvalidJson": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "syncsetRawMustBeObject": "The options document must be a JSON object.",
+  "syncsetOperationSaveRaw": "Saving raw options",
+  "syncsetRawSavedRestartRequired": "Raw options saved. The engine needs a restart to apply everything.",
+  "syncsetRawSavedApplied": "Raw options saved and applied.",
+  "syncsetRestartConfirmTitle": "Restart the engine?",
+  "syncsetRestartConfirmMessage": "The engine restarts to apply the pending configuration. Active transfers pause and resume afterwards; nothing is lost.",
+  "syncsetRestart": "Restart",
+  "syncsetOperationRestartEngine": "Restarting the engine",
+  "syncsetRestartRequiredBanner": "A restart is required to fully apply configuration changes.",
+  "syncsetRetry": "Retry",
+  "syncsetRawTitle": "Raw options (JSON)",
+  "syncsetEdited": "edited",
+  "syncsetRawExplainer": "The complete engine options object. Everything here is documented in the Syncthing configuration reference. Saved with REPLACE semantics — removed keys are removed. The engine validates the schema and rejects invalid values verbatim.",
+  "syncsetSaveRaw": "Save raw options",
+  "troubleTitle": "Troubleshoot",
+  "troubleTagline": "Common problems, in plain words.",
+  "troubleDeviceMissingSymptom": "My other device doesn’t appear",
+  "troubleDeviceMissingSolution": "Both devices must be on the same network and running Syncthing with the engine started. If the other device is a phone on mobile data, it cannot be discovered — connect it to the same Wi-Fi, or add it manually by device ID.",
+  "troubleWaitingToConnectSymptom": "Folders stay “Waiting to connect”",
+  "troubleWaitingToConnectSolution": "The folder is shared, but the peer holding the data is not connected. Check that the peer is online and has accepted the folder share on their side.",
+  "troubleBackgroundSyncSymptom": "Syncing stops when the app is in the background",
+  "troubleBackgroundSyncSolution": "Android may be putting the app to sleep. Settings ▸ Background asks Android to exempt the engine from battery optimizations — that is the single most effective fix on most phones.",
+  "troublePermissionSymptom": "Folder errors mention permissions or missing paths",
+  "troublePermissionSolution": "The folder’s location must exist and be readable. If storage access was revoked, Settings ▸ Storage has the grant button; folders stored in app storage never lose access.",
+  "troubleConflictSymptom": "A sync conflict file appeared",
+  "troubleConflictSolution": "Conflicts are safe: the file was changed on two devices at once, so Syncthing kept both versions. The conflicted copy is marked “conflict” — compare them and delete the one you don’t want.",
+  "troubleCertSymptom": "The browser warns about the Web GUI certificate",
+  "troubleCertSolution": "Expected: the GUI uses the engine’s own locally-generated certificate instead of a paid one. It is safe on this device; the connection never leaves your phone.",
+  "settingsLayoutDirectionLabel": "Layout direction",
+  "settingsLayoutDirectionHelper": "Force the whole app left-to-right or right-to-left; system follows the app language.",
+  "settingsLayoutDirectionSystem": "System",
+  "settingsLayoutDirectionLtr": "Left to right",
+  "settingsLayoutDirectionRtl": "Right to left",
+  "settingsLanguageSectionTitle": "Language",
+  "settingsLanguageLabel": "App language",
+  "settingsLanguageHelper": "System follows the device language.",
+  "settingsLanguageSystem": "System language",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguagePersian": "Persian",
+  "settingsLanguageMapsRow": "Custom language maps",
+  "settingsLanguageMapsHelper": "Run the app in any language: export the example map, edit the values, import it back. Missing keys fall back to English.",
+  "lmapTitle": "Language maps",
+  "lmapIntro": "Custom translations ride on top of the built-in languages. Export the example map (every app string in English), edit any values offline, then import the file back. Missing keys fall back to English; the app never needs a server. Maps are written for app version {version} but keep working after minor updates.",
+  "@lmapIntro": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "lmapExportTemplateAction": "Export example map",
+  "lmapImportAction": "Import map",
+  "lmapEmpty": "No custom maps installed yet. Export the example map, translate what you need, then import it.",
+  "lmapCoveragePercent": "{percent}% translated",
+  "@lmapCoveragePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lmapEntryCount": "{count} strings",
+  "@lmapEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lmapWarningsCount": "{count} notes",
+  "@lmapWarningsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lmapRemoveTooltip": "Remove this map",
+  "lmapRemoveConfirmTitle": "Remove language map?",
+  "lmapRemoveConfirmMessage": "The app stops using {name} ({code}) immediately. The file on your storage is not touched.",
+  "@lmapRemoveConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "lmapRemoveConfirmAction": "Remove map",
+  "lmapImportSuccessTitle": "Map installed",
+  "lmapImportSuccessBody": "{name} ({code}) is active: {percent} of the app strings translated, {notes} notes from validation.",
+  "@lmapImportSuccessBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "notes": {
+        "type": "int"
+      }
+    }
+  },
+  "lmapExportSuccess": "Example map saved. Edit meta.targetLanguage and the values, then import the file back.",
+  "lmapOperationImport": "Importing the language map",
+  "lmapOperationExport": "Exporting the example map",
+  "settingsWifiOnlyLabel": "Sync only on Wi-Fi",
+  "settingsWifiOnlyHint": "Pauses all folders automatically while the device has no Wi-Fi (Ethernet counts too). Resumes the moment Wi-Fi is back. Default off.",
+  "settingsChargingOnlyLabel": "Sync only while charging",
+  "settingsChargingOnlyHint": "Pauses all folders automatically while the device is unplugged. Resumes as soon as power is connected. Default off.",
+  "settingsResumeAfterBootLabel": "Resume after device restart",
+  "settingsResumeAfterBootHint": "When the phone reboots or the app updates, the engine starts again if it was running before. Default on.",
+  "settingsEventsLabel": "Sync event notifications",
+  "settingsEventsHint": "Notifies when a folder finishes syncing, when the engine had to restart itself, and when a new device asks to connect.",
+  "settingsSuspendedWifi": "Paused by Wi-Fi-only condition — waiting for Wi-Fi",
+  "settingsSuspendedCharging": "Paused by charging condition — waiting for power",
+  "settingsSuspendedBoth": "Paused by run conditions — waiting for Wi-Fi or power",
+  "settingsSuspendedManual": "Paused from the notification (Stop All) — Resume All starts it again",
+  "settingsSuspendedGeneric": "Folders are paused by a background rule",
+  "settingsOemCardTitle": "Manufacturer background restrictions",
+  "settingsOemCardBody": "Some manufacturers (Xiaomi, Huawei, Oppo, Vivo, Samsung…) force-stop background apps regardless of battery optimization. If synchronization stops while the app is closed, allow autostart and remove battery restrictions for Syncthing Flow in the manufacturer's own settings.",
+  "settingsOemOpenButton": "Open manufacturer settings",
+  "settingsOemNotOpened": "No manufacturer settings page could be opened on this device.",
+  "settingsUpdatesTitle": "Updates",
+  "settingsUpdatesCheckNow": "Check now",
+  "settingsUpdatesChecking": "Checking…",
+  "settingsUpdatesAutoLabel": "Check for updates weekly",
+  "settingsUpdatesAutoHint": "Contacts the release feed at most once a week. Off by default — the app never contacts anything unless you turn this on.",
+  "settingsUpdatesNeverChecked": "Not checked yet",
+  "settingsUpdatesLastChecked": "Last checked {when}",
+  "@settingsUpdatesLastChecked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesUpToDate": "You are on the latest version ({version})",
+  "@settingsUpdatesUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesAvailable": "Version {version} is available",
+  "@settingsUpdatesAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesCheckFailedShort": "The check did not go through",
+  "settingsUpdatesOperation": "Update check",
+  "settingsUpdatesCurrentTitle": "Up to date",
+  "settingsUpdatesAvailableTitle": "Update available",
+  "settingsUpdatesReleased": "Released {when}",
+  "@settingsUpdatesReleased": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesExpectedSha": "Expected SHA-256",
+  "settingsUpdatesDownload": "Download APK",
+  "settingsUpdatesButton": "Check for update",
+  "settingsUpdatesFoundShort": "v{version} available",
+  "@settingsUpdatesFoundShort": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOpenWebGuiButton": "Open Web GUI",
+  "shareInboundTitle": "Shared items",
+  "shareInboundExplainer": "These items were shared from another app. Pick a sync folder to copy them into.",
+  "shareInboundSharedText": "Shared text",
+  "shareInboundChooseFolder": "Destination folder",
+  "shareInboundImport": "Copy into folder",
+  "shareInboundImporting": "Copying…",
+  "shareInboundDiscard": "Discard",
+  "shareInboundEmpty": "Nothing was shared.",
+  "shareInboundNoFolders": "No sync folders yet — add one first.",
+  "shareInboundImportSummary": "{count} item(s) copied",
+  "@shareInboundImportSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInboundEngineOffTitle": "The sync engine isn't running",
+  "shareInboundEngineOffBody": "Files are copied into the folder now; syncing starts once the engine runs.",
+  "shareInboundCachedListNote": "Showing your folders from the last run.",
+  "shareInboundStartEngine": "Start engine",
+  "shareInboundEngineOffNoList": "Your sync folders will appear here once the engine is running.",
+  "folderVersioningTitle": "File versioning",
+  "folderVersioningHelper": "Keeps safe copies when files are overwritten or deleted by syncing. Applies to changes arriving from other devices.",
+  "folderVersioningKind": "Versioning",
+  "folderVersioningNone": "Off",
+  "folderVersioningSimple": "Simple (keep N versions)",
+  "folderVersioningTrashcan": "Trash can (deleted files)",
+  "folderVersioningStaggered": "Staggered",
+  "folderVersioningExternal": "External command",
+  "folderVersioningParamKeep": "Versions to keep",
+  "folderVersioningParamCleanout": "Days to keep deleted files",
+  "folderVersioningParamMaxAge": "Days to keep old versions",
+  "folderVersioningParamMaxAgeSeconds": "Max age (seconds)",
+  "folderVersioningParamCommand": "Command",
+  "folderVersioningParamDefaultNote": "Leave empty for the engine default.",
+  "folderVersioningParamInvalid": "Enter a whole number.",
+  "detailConflictsDeleteAll": "Delete all {count} conflict copies",
+  "@detailConflictsDeleteAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailConflictsDeleteAllTitle": "Delete all conflict copies?",
+  "detailConflictsDeleteAllBody": "The {count} conflict copies in this listing will be removed from disk. The original files stay untouched.",
+  "@detailConflictsDeleteAllBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailConflictsDeleteAllConfirm": "Delete all copies",
+  "detailConflictsDeleteAllOp": "Delete all conflict copies",
+  "detailConflictsResolveOp": "Resolve conflict copy",
+  "detailConflictsResolveTooltip": "Conflict copy actions",
+  "detailConflictsRestoreTitle": "Restore this copy?",
+  "detailConflictsRestoreBody": "The content of this conflict copy replaces \"{name}\". The copy is removed afterwards.",
+  "@detailConflictsRestoreBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailConflictsRestoreConfirm": "Restore copy",
+  "detailConflictsRestoreItem": "Restore over original",
+  "detailConflictsDeleteTitle": "Delete this conflict copy?",
+  "detailConflictsDeleteBody": "\"{name}\" will be removed from disk. The original file stays untouched.",
+  "@detailConflictsDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailConflictsDeleteConfirm": "Delete copy",
+  "detailConflictsDeleteItem": "Delete copy",
+  "diagTitle": "Diagnostics",
+  "diagThisDeviceTitle": "This device",
+  "diagDeviceIdHint": "Device identity appears after the engine has started once.",
+  "diagCopyDeviceIdTooltip": "Copy device ID",
+  "diagDeviceIdCopied": "Device ID copied",
+  "diagRunningLine": "Running {app} · engine v{engine}",
+  "@diagRunningLine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "engine": {
+        "type": "String"
+      }
+    }
+  },
+  "diagRestNotChecked": "REST not checked yet",
+  "diagRestAuthenticated": "REST authenticated (X-API-Key accepted)",
+  "diagRestRejected": "REST rejected the API key",
+  "diagRestUnreachable": "REST unreachable",
+  "diagRestRetryTooltip": "Retry REST read",
+  "diagEndpointLabel": "Endpoint",
+  "diagEndpointValue": "https://{address} · TLS-pinned to engine cert",
+  "@diagEndpointValue": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "diagEngineLabel": "Engine",
+  "diagAppBuildLabel": "App build",
+  "diagAppBuildValue": "v{version} (build {code})",
+  "@diagAppBuildValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "diagAppBuildMismatch": "  — MISMATCH: APK is older than the UI expects",
+  "diagLogTitle": "Engine log",
+  "diagLogLineCount": "{count} lines",
+  "@diagLogLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diagLogEmpty": "No engine output yet. Start the engine to see its live log.",
+  "diagLogCopyButton": "Copy",
+  "diagLogSaveButton": "Save",
+  "diagLogCopied": "Engine log copied",
+  "diagLogSaved": "Engine log saved",
+  "diagLogCopyFailed": "Could not copy the engine log: {error}",
+  "@diagLogCopyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "diagLogSaveFailed": "Could not save the engine log: {error}",
+  "@diagLogSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSecurityTitle": "Security",
+  "settingsSecurityExplainer": "Protect the web interface of the engine with a username and password. Anyone on your Wi-Fi network can open the Web GUI in a browser — credentials keep them out. The in-app Web GUI asks for them once and then stays signed in.",
+  "settingsSecurityStatusOn": "GUI protection is on — user {user}",
+  "@settingsSecurityStatusOn": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSecurityStatusOff": "GUI protection is off",
+  "settingsSecurityEngineOff": "Start the engine to manage GUI access",
+  "settingsSecurityUsername": "Username",
+  "settingsSecurityPassword": "Password",
+  "settingsSecurityPasswordKeep": "New password (leave blank to keep the current one)",
+  "settingsSecurityConfirm": "Confirm password",
+  "settingsSecuritySave": "Save credentials",
+  "settingsSecurityRemove": "Remove",
+  "settingsSecurityRemoveTitle": "Remove GUI protection?",
+  "settingsSecurityRemoveMessage": "After this, anyone who can reach this device on the network can open the Web GUI without signing in.",
+  "settingsSecurityRemoveConfirm": "Remove",
+  "settingsSecuritySaved": "GUI credentials saved",
+  "settingsSecurityRemoved": "GUI protection removed",
+  "settingsSecurityOpSave": "Save GUI credentials",
+  "settingsSecurityOpRemove": "Remove GUI protection",
+  "settingsSecurityIssueUser": "Enter a username",
+  "settingsSecurityIssuePassword": "Enter a password",
+  "settingsSecurityIssueConfirm": "Passwords do not match",
+  "settingsSecurityStateError": "Could not read GUI access state: {error}",
+  "@settingsSecurityStateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "folderAdvancedTitle": "Advanced",
+  "folderAdvancedPullOrder": "Pull order",
+  "folderAdvancedPullOrderHelper": "Order in which out-of-date files are copied from other devices",
+  "folderOrderRandom": "Random (default)",
+  "folderOrderAlphabetic": "Alphabetic",
+  "folderOrderNewestFirst": "Newest first",
+  "folderOrderOldestFirst": "Oldest first",
+  "folderOrderSmallestFirst": "Smallest first",
+  "folderOrderLargestFirst": "Largest first",
+  "folderAdvancedIgnorePerms": "Ignore permissions",
+  "folderAdvancedIgnorePermsHelper": "Do not apply permission bits from other devices (recommended on Android storage)",
+  "folderAdvancedMaxConflicts": "Max conflict copies",
+  "folderAdvancedMaxConflictsHelper": "Copies kept per conflicting file. 0 disables conflict copies, -1 means unlimited, default 10",
+  "folderAdvancedMaxConflictsInvalid": "Enter a whole number of -1 or more",
+  "folderAdvancedSummaryConflicts": "Max conflicts ({count})",
+  "@folderAdvancedSummaryConflicts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deviceConnRelayTag": "relay",
+  "deviceConnDirectTag": "direct",
+  "settingsAboutPoweredBy": "Powered by Syncthing · Built with Flutter",
+  "licensesCoreTitle": "Core",
+  "licensesLibrariesTitle": "Libraries",
+  "licensesLibrariesButton": "View all library licenses",
+  "licensesViewLicense": "View license",
+  "licensesEngineRole": "The sync engine, embedded as a child process — unmodified, pinned, and checksummed. Provenance: native/PROVENANCE.md.",
+  "licensesFlutterRole": "The UI framework this app is built with.",
+  "licensesGoRole": "The language runtime inside the engine binary.",
+  "licensesLibrariesEmpty": "No package licenses are registered.",
+  "ignorePresetGroupVcs": "Version control",
+  "ignorePresetGroupTemp": "Temp & lock files",
+  "ignorePresetGroupCaches": "Caches",
+  "ignorePresetAdded": "Added {count}.",
+  "@ignorePresetAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ignorePresetAlready": "Already in the list.",
+  "ignoreUndo": "Undo",
+  "folderBulkPausedAll": "All {count} folders paused.",
+  "@folderBulkPausedAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "folderBulkResumedAll": "All {count} folders resumed.",
+  "@folderBulkResumedAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "folderBulkPausePartial": "Paused {done} of {total} folders — {error}",
+  "@folderBulkPausePartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "folderBulkResumePartial": "Resumed {done} of {total} folders — {error}",
+  "@folderBulkResumePartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "folderAdvancedWatchDelay": "Watch delay (seconds)",
+  "folderAdvancedWatchDelayHelper": "Seconds between a detected change and a rescan. Default 10.",
+  "folderAdvancedWatchDelayInvalid": "Enter a number of seconds of 0 or more",
+  "folderAdvancedMinDiskFree": "Min free disk",
+  "folderAdvancedMinDiskFreeHelper": "Pause syncing when free space falls below this. Default 1%.",
+  "folderAdvancedMinDiskFreeInvalid": "Enter a value of 0 or more",
+  "folderAdvancedMinDiskFreeUnit": "Unit",
+  "folderAdvancedSummaryPullOrder": "Pull order: {order}",
+  "@folderAdvancedSummaryPullOrder": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "folderAdvancedSummaryOrderRandom": "Random",
+  "folderAdvancedSummaryIgnorePermsOn": "Ignore permission (on)",
+  "folderAdvancedSummaryIgnorePermsOff": "Ignore permission (off)",
+  "folderAdvancedSummaryWatchDelay": "Watch delay ({seconds} s)",
+  "@folderAdvancedSummaryWatchDelay": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "folderAdvancedSummaryMinDiskFree": "Min free disk ({value} {unit})",
+  "@folderAdvancedSummaryMinDiskFree": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceMaxRecvLabel": "Max receive (KiB/s)",
+  "deviceMaxSendLabel": "Max send (KiB/s)",
+  "deviceBandwidthUnlimitedHelper": "0 = unlimited",
+  "deviceBandwidthInvalid": "Enter a whole number of 0 or more",
+  "appLockToggleTitle": "Require screen unlock",
+  "appLockToggleHelper": "Lock the app behind the device's screen lock (biometric or PIN). The engine keeps syncing while the app is locked.",
+  "appLockNoScreenLock": "No device screen lock found — set one in Android settings to use this.",
+  "appLockUnlockButton": "Unlock",
+  "appLockAuthReason": "Unlock Syncthing Flow",
+  "appLockLockedLabel": "Locked",
+  "settingsAboutPrivacy": "No analytics, no telemetry. The app contacts api.github.com only when you check for updates; sync traffic follows your Syncthing configuration."
+}

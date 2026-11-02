@@ -1,0 +1,22 @@
+{
+  "error": null,
+  "expanded": [
+    "*.tmp",
+    "**/*.tmp",
+    "*.tmp/**",
+    "**/*.tmp/**",
+    "!keep.tmp",
+    "!**/keep.tmp",
+    "!keep.tmp/**",
+    "!**/keep.tmp/**",
+    "# comment line stays ignored by engine? no: lines starting with # are comments in stignore syntax",
+    "**/# comment line stays ignored by engine? no: lines starting with # are comments in stignore syntax",
+    "# comment line stays ignored by engine? no: lines starting with # are comments in stignore syntax/**",
+    "**/# comment line stays ignored by engine? no: lines starting with # are comments in stignore syntax/**"
+  ],
+  "ignore": [
+    "*.tmp",
+    "!keep.tmp",
+    "# comment line stays ignored by engine? no: lines starting with # are comments in stignore syntax"
+  ]
+}

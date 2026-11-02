@@ -1,0 +1,32 @@
+{
+  "connections": {
+    "LJTS7GT-2OXGTJF-54EOGR2-BPSLLZX-377MV67-VCHRQX2-4RBRGVL-5DSHCAT": {
+      "at": "2026-10-12T14:33:04Z",
+      "inBytesTotal": 387,
+      "outBytesTotal": 393,
+      "startedAt": "2026-10-12T14:33:02Z",
+      "connected": true,
+      "paused": false,
+      "clientVersion": "v2.1.6",
+      "address": "220.134.160.116:22067",
+      "type": "relay-server",
+      "isLocal": false,
+      "crypto": "TLS1.3-TLS_AES_128_GCM_SHA256",
+      "primary": {
+        "at": "2026-10-12T14:33:04Z",
+        "inBytesTotal": 387,
+        "outBytesTotal": 393,
+        "startedAt": "2026-10-12T14:33:02Z",
+        "address": "220.134.160.116:22067",
+        "type": "relay-server",
+        "isLocal": false,
+        "crypto": "TLS1.3-TLS_AES_128_GCM_SHA256"
+      }
+    }
+  },
+  "total": {
+    "at": "2026-10-12T14:33:04Z",
+    "inBytesTotal": 387,
+    "outBytesTotal": 393
+  }
+}

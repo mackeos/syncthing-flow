@@ -1,0 +1,25 @@
+[
+  {
+    "deviceID": "XUZ3SBO-GRXQ356-QUCOQJS-EGIZ77A-SFC2A6A-EFMWBPE-LMWFHSI-FBQUUAA",
+    "name": "c-6accc695-14810412-fac5d71b22fa",
+    "addresses": [
+      "dynamic"
+    ],
+    "compression": "metadata",
+    "certName": "",
+    "introducer": false,
+    "skipIntroductionRemovals": false,
+    "introducedBy": "",
+    "paused": false,
+    "allowedNetworks": [],
+    "autoAcceptFolders": false,
+    "maxSendKbps": 0,
+    "maxRecvKbps": 0,
+    "ignoredFolders": [],
+    "maxRequestKiB": 0,
+    "untrusted": false,
+    "remoteGUIPort": 0,
+    "numConnections": 0,
+    "group": ""
+  }
+]

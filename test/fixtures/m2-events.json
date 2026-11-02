@@ -1,0 +1,38 @@
+[
+  {
+    "id": 9,
+    "globalID": 9,
+    "time": "2026-10-12T14:26:17.71972409Z",
+    "type": "StateChanged",
+    "data": {
+      "duration": 0.719721683,
+      "folder": "vx",
+      "from": "idle",
+      "to": "scan-waiting"
+    }
+  },
+  {
+    "id": 10,
+    "globalID": 10,
+    "time": "2026-10-12T14:26:17.719736636Z",
+    "type": "StateChanged",
+    "data": {
+      "duration": 0.719734739,
+      "folder": "vx",
+      "from": "scan-waiting",
+      "to": "scanning"
+    }
+  },
+  {
+    "id": 11,
+    "globalID": 11,
+    "time": "2026-10-12T14:26:17.720258313Z",
+    "type": "StateChanged",
+    "data": {
+      "duration": 0.720257861,
+      "folder": "vx",
+      "from": "scanning",
+      "to": "idle"
+    }
+  }
+]

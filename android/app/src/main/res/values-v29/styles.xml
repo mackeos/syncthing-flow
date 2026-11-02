@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edge-to-edge (v1.7.0): on API 29+ the system is told
+     up front not to paint a contrast scrim behind a transparent navigation
+     bar. The runtime style is applied by Flutter (AnnotatedRegion with
+     systemNavigationBarContrastEnforced=false in main.dart); these launch/
+     normal themes only cover the window BEFORE the first Flutter frame, so
+     the startup surface is already scrim-free. Android 15+ note: per-app
+     navigation bar colors are gone there — transparent bars over the app
+     background is the supported path, so nothing here sets navbarColor. -->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+</resources>

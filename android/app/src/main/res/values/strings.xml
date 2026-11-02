@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_title">Syncthing Flow</string>
+    <string name="notification_channel_name">Engine status</string>
+    <string name="engine_state_init">Preparing…</string>
+    <string name="engine_state_starting">Starting sync engine…</string>
+    <string name="engine_state_active">Synchronization engine running</string>
+    <string name="engine_state_disabled">Sync engine stopped</string>
+    <string name="engine_state_error">Sync engine error</string>
+
+    <!-- v1.11.0 (WS-A): live status + drawer buttons + event notifications.
+         All numeric formatting uses Locale.ROOT on the code side, so the
+         shades always show Latin digits (l10n policy: no Persian digits). -->
+    <string name="notification_live_uptodate">Up to date %1$d/%2$d</string>
+    <string name="notification_live_rates">↑ %1$s · ↓ %2$s</string>
+    <string name="notification_live_last_sync">Last sync %1$s</string>
+    <string name="notification_suspended_wifi">Paused — waiting for Wi-Fi</string>
+    <string name="notification_suspended_charging">Paused — waiting for charger</string>
+    <string name="notification_suspended_both">Paused — waiting for Wi-Fi or charger</string>
+    <string name="notification_suspended_manual">Sync paused — tap Resume All to continue</string>
+    <string name="action_resume_all">Resume All</string>
+    <string name="action_stop_all">Stop All</string>
+    <string name="action_exit">Exit</string>
+    <string name="events_channel_name">Sync events</string>
+    <string name="event_sync_completed_title">Sync completed</string>
+    <string name="event_sync_completed_text">%1$d folder(s) finished syncing</string>
+    <string name="event_watchdog_title">Sync engine restarted</string>
+    <string name="event_watchdog_text">The engine stopped responding and was restarted automatically.</string>
+    <string name="event_device_title">New device wants to connect</string>
+    <string name="event_device_text">Device %1$s is waiting for approval. Open Syncthing Flow to review it.</string>
+    <!-- v1.15.0: launcher shortcuts (app icon long-press). -->
+    <string name="shortcut_pause_all">Pause all folders</string>
+    <string name="shortcut_resume_all">Resume all folders</string>
+    <string name="shortcut_add_folder">Add folder</string>
+</resources>

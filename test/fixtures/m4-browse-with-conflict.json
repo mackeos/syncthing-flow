@@ -1,0 +1,60 @@
+[
+  {
+    "name": "alpha.sync-conflict-20260101-000000-alpha.txt",
+    "modTime": "2026-10-13T07:15:41.271649103Z",
+    "size": 17,
+    "type": "FILE_INFO_TYPE_FILE"
+  },
+  {
+    "name": "alpha.txt",
+    "modTime": "2026-10-13T07:15:10.19356128Z",
+    "size": 46,
+    "type": "FILE_INFO_TYPE_FILE"
+  },
+  {
+    "name": "docs",
+    "modTime": "2026-10-13T07:14:30.883437655Z",
+    "size": 0,
+    "type": "FILE_INFO_TYPE_DIRECTORY",
+    "children": [
+      {
+        "name": "deep",
+        "modTime": "2026-10-13T07:14:36.961457245Z",
+        "size": 0,
+        "type": "FILE_INFO_TYPE_DIRECTORY",
+        "children": [
+          {
+            "name": "leaf.txt",
+            "modTime": "2026-10-13T07:14:36.961457245Z",
+            "size": 7,
+            "type": "FILE_INFO_TYPE_FILE"
+          }
+        ]
+      },
+      {
+        "name": "report.txt",
+        "modTime": "2026-10-13T07:14:36.960457241Z",
+        "size": 12,
+        "type": "FILE_INFO_TYPE_FILE"
+      }
+    ]
+  },
+  {
+    "name": "gamma.txt",
+    "modTime": "2026-10-13T07:14:47.120489936Z",
+    "size": 14,
+    "type": "FILE_INFO_TYPE_FILE"
+  },
+  {
+    "name": "image.bin",
+    "modTime": "2026-10-13T07:14:36.962457248Z",
+    "size": 2048,
+    "type": "FILE_INFO_TYPE_FILE"
+  },
+  {
+    "name": "keep.tmp",
+    "modTime": "2026-10-13T07:14:37.08345764Z",
+    "size": 7,
+    "type": "FILE_INFO_TYPE_FILE"
+  }
+]

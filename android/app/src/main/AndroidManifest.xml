@@ -1,0 +1,174 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- v1.18.0: app lock — the BiometricPrompt gate (device PIN/pattern
+         fallback); no runtime dialog of our own, the system prompt handles
+         consent. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Android 13+: notifications are only visible after a runtime grant.
+         Requested in MainActivity; the foreground service runs either way. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Foreground service hosting the engine notification (D3: targetSdk 34). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+
+    <!-- M5 background hardening (D18): resume the engine after reboot/app
+         update and ask the user to opt out of battery optimizations so the
+         OS does not kill the long-running sync process. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- v1.11.0 (WS-A): run conditions read the active network type
+         (Wi-Fi-only switch) natively while the app is closed. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- M3 storage model: the engine (same uid) reads/writes real filesystem
+         paths for the folders it syncs.
+           Android 11+ (API 30): All Files Access (MANAGE_EXTERNAL_STORAGE),
+             granted by the user from the system settings page the app opens.
+           Android 10 (API 29): WRITE_EXTERNAL_STORAGE + legacy storage flag.
+           Android 9- (API <=28): WRITE_EXTERNAL_STORAGE runtime grant.
+         MANAGE_EXTERNAL_STORAGE is an install-time manifest permission whose
+         runtime grant is a settings toggle, not a dialog. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+
+    <application
+        android:label="Syncthing Flow"
+        android:name=".SyncthingFlowApp"
+        android:icon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true">
+        <!-- v1.13.0 bugfix: singleTop + taskAffinity=""
+             made every share-sheet launch (FLAG_ACTIVITY_NEW_TASK) create a
+             SECOND task running a second Flutter isolate — two recents
+             entries, a cold isolate that showed "no sync folders yet", and
+             a "Null check operator" crash on folder creation from that
+             isolate (SyncConfigController._client was null there).
+             singleTask routes share intents into the existing instance via
+             onNewIntent (MainActivity stages the grant while it is alive).
+             v1.14.0: taskAffinity="" was STILL the
+             residual second-task bug — an empty affinity is invisible to
+             the system's task matching, so a cold start through a share
+             intent rooted a task the launcher launch could not find and
+             spawned a second task instead. MainActivity now carries the
+             explicit package affinity; the launcher aliases resolve
+             through it (taskAffinity is always read from the alias's
+             target activity, so exactly one task can ever exist). -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.mackeos.syncflow"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- v1.12.0 share-target: receive files (and text) other apps
+                 share. Staged into a private cache dir at delivery time
+                 (ShareInbound), then imported into a sync folder of the
+                 user's choice. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity>
+        <!-- Launcher icon switcher (D24): the LAUNCHER intent lives on two
+             activity-aliases, one per Node Ring finish (dark/light). Toggling
+             enables exactly one alias via PackageManager. Default = dark. -->
+        <activity-alias
+            android:name=".LauncherDark"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_dark"
+            android:roundIcon="@mipmap/ic_launcher_dark_round"
+            android:label="Syncthing Flow"
+            android:targetActivity=".MainActivity">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme"/>
+            <!-- v1.15.0: launcher shortcuts — declared on BOTH aliases
+                 (whichever alias is enabled is the launcher entry). -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".LauncherLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_light"
+            android:roundIcon="@mipmap/ic_launcher_light_round"
+            android:label="Syncthing Flow"
+            android:targetActivity=".MainActivity">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme"/>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <!-- Engine notification host. The specialUse type is required at targetSdk 34;
+             the subtype property documents the reason for review compliance.
+             Pattern proven in production by Catfriend1/syncthing-android. -->
+        <service
+            android:name=".engine.EngineService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the local Syncthing synchronization engine process running in the background"/>
+        </service>
+        <!-- M5 (D18): engine resume after reboot / app update. exported=false
+             is the upstream-proven pattern — the system delivers the protected
+             BOOT_COMPLETED / MY_PACKAGE_REPLACED broadcasts regardless. The
+             receiver starts the engine only when the persisted user intent
+             says it was running. -->
+        <receiver
+            android:name=".engine.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

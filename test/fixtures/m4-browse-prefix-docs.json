@@ -1,0 +1,22 @@
+[
+  {
+    "name": "deep",
+    "modTime": "2026-10-13T07:20:46.75864982Z",
+    "size": 0,
+    "type": "FILE_INFO_TYPE_DIRECTORY",
+    "children": [
+      {
+        "name": "leaf.txt",
+        "modTime": "2026-10-13T07:20:46.75864982Z",
+        "size": 7,
+        "type": "FILE_INFO_TYPE_FILE"
+      }
+    ]
+  },
+  {
+    "name": "report.txt",
+    "modTime": "2026-10-13T07:20:46.757649817Z",
+    "size": 12,
+    "type": "FILE_INFO_TYPE_FILE"
+  }
+]

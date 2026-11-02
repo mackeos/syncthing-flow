@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Status-bar small icon (v1.8.0): the living-mark silhouette.
+
+  Android notification small icons render from the ALPHA channel only, so
+  every shape is solid white on transparent — never the launcher mipmap
+  (the v1.7.0 squircle-silhouette defect came from setSmallIcon pointing at
+  ic_launcher). Geometry mirrors the launcher foreground (Node Ring): six
+  beads at 60 deg intervals on a ring, the center hub, and three spokes to
+  the beads at 60/120/240 deg (v1.10.0 angle fix — v1.9.0 and earlier drew
+  0/120/240 deg; the launcher foreground is the canon and its spoke
+  endpoints decode to 60/120/240 deg).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+  <!-- Spokes: hub center (12,12) to the beads at 60, 120, 240 degrees. -->
+  <path
+      android:pathData="M 12,12 L 18.93,8 M 12,12 L 18.93,16 M 12,12 L 5.07,16"
+      android:strokeColor="#FFFFFFFF"
+      android:strokeWidth="1.2"
+      android:strokeLineCap="round"/>
+
+  <!-- Six beads, radius 8 from center, bead radius 2. -->
+  <path android:pathData="M 10,4 a 2,2 0 1,0 4,0 a 2,2 0 1,0 -4,0 Z" android:fillColor="#FFFFFFFF"/>
+  <path android:pathData="M 16.93,8 a 2,2 0 1,0 4,0 a 2,2 0 1,0 -4,0 Z" android:fillColor="#FFFFFFFF"/>
+  <path android:pathData="M 16.93,16 a 2,2 0 1,0 4,0 a 2,2 0 1,0 -4,0 Z" android:fillColor="#FFFFFFFF"/>
+  <path android:pathData="M 10,20 a 2,2 0 1,0 4,0 a 2,2 0 1,0 -4,0 Z" android:fillColor="#FFFFFFFF"/>
+  <path android:pathData="M 3.07,16 a 2,2 0 1,0 4,0 a 2,2 0 1,0 -4,0 Z" android:fillColor="#FFFFFFFF"/>
+  <path android:pathData="M 3.07,8 a 2,2 0 1,0 4,0 a 2,2 0 1,0 -4,0 Z" android:fillColor="#FFFFFFFF"/>
+
+  <!-- Hub, radius 2.6, over the spoke ends. -->
+  <path android:pathData="M 9.4,12 a 2.6,2.6 0 1,0 5.2,0 a 2.6,2.6 0 1,0 -5.2,0 Z" android:fillColor="#FFFFFFFF"/>
+</vector>

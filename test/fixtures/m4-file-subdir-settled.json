@@ -1,0 +1,66 @@
+{
+  "availability": [
+    {
+      "id": "NMXIKVB-OBF5TV6-ZZGZYDE-KCQESJQ-6XYFBXZ-IT3KA2K-W2FITW3-OTLYTAB",
+      "fromTemporary": false
+    }
+  ],
+  "global": {
+    "blocksHash": "yTWC0cG507i3LPYDAeUwzkyJON3X5smq9Am5Jgy3RR4=",
+    "deleted": false,
+    "ignored": false,
+    "invalid": false,
+    "localFlags": 0,
+    "modified": "2026-10-13T07:20:46.757649817Z",
+    "modifiedBy": "5TNUZSQ",
+    "mustRescan": false,
+    "name": "docs/report.txt",
+    "noPermissions": false,
+    "numBlocks": 1,
+    "permissions": "0664",
+    "platform": {
+      "Unix": null,
+      "Windows": null,
+      "Linux": null,
+      "Darwin": null,
+      "FreeBSD": null,
+      "NetBSD": null
+    },
+    "previousBlocksHash": null,
+    "sequence": 5,
+    "size": 12,
+    "type": "FILE_INFO_TYPE_FILE",
+    "version": [
+      "5TNUZSQ:1791876052"
+    ]
+  },
+  "local": {
+    "blocksHash": "yTWC0cG507i3LPYDAeUwzkyJON3X5smq9Am5Jgy3RR4=",
+    "deleted": false,
+    "ignored": false,
+    "invalid": false,
+    "localFlags": 0,
+    "modified": "2026-10-13T07:20:46.757649817Z",
+    "modifiedBy": "5TNUZSQ",
+    "mustRescan": false,
+    "name": "docs/report.txt",
+    "noPermissions": false,
+    "numBlocks": 1,
+    "permissions": "0664",
+    "platform": {
+      "Unix": null,
+      "Windows": null,
+      "Linux": null,
+      "Darwin": null,
+      "FreeBSD": null,
+      "NetBSD": null
+    },
+    "previousBlocksHash": null,
+    "sequence": 5,
+    "size": 12,
+    "type": "FILE_INFO_TYPE_FILE",
+    "version": [
+      "5TNUZSQ:1791876052"
+    ]
+  }
+}

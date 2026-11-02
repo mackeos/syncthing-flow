@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.15.0: static launcher shortcuts (long-press on the app icon).
+     Declared on BOTH launcher aliases in the manifest (aliases are the
+     launcher entries — v1.14.0 lesson). Order = menu order: the two
+     sync-state actions first (the reason shortcuts exist), the form
+     entry point last.
+
+     Each intent targets MainActivity with a package-scoped action; the
+     native IntentRouter maps it to a Dart command ("shortcut" method on
+     com.mackeos.syncflow/nav). A cold start stages the action for the
+     Dart handler to pull (pullPendingShortcut) — fire-and-forget into a
+     not-yet-registered handler is silently dropped by the platform. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="pause_all"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_pause"
+        android:shortcutShortLabel="@string/shortcut_pause_all">
+        <intent
+            android:action="com.mackeos.syncflow.action.PAUSE_ALL_FOLDERS"
+            android:targetPackage="com.mackeos.syncflow"
+            android:targetClass="com.mackeos.syncflow.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="resume_all"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_resume"
+        android:shortcutShortLabel="@string/shortcut_resume_all">
+        <intent
+            android:action="com.mackeos.syncflow.action.RESUME_ALL_FOLDERS"
+            android:targetPackage="com.mackeos.syncflow"
+            android:targetClass="com.mackeos.syncflow.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_folder"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add_folder"
+        android:shortcutShortLabel="@string/shortcut_add_folder">
+        <intent
+            android:action="com.mackeos.syncflow.action.ADD_FOLDER"
+            android:targetPackage="com.mackeos.syncflow"
+            android:targetClass="com.mackeos.syncflow.MainActivity" />
+    </shortcut>
+</shortcuts>

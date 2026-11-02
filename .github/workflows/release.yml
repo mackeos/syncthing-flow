@@ -1,0 +1,52 @@
+# Release build on tag push (vX.Y.Z+B).
+# IMPORTANT (D30/D31): the release signing identity NEVER enters CI — this
+# workflow's APK is debug-signed (the documented public-source fallback) and
+# is gate evidence only. Distribution APKs are built and signed privately and
+# attached to the GitHub Release by the maintainer. See docs/SIGNING.md.
+name: Release build
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true
+
+      - name: Ensure pinned NDK (30.0.16248370)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370" > /dev/null
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Dart test suite (gate)
+        run: flutter test
+
+      - name: Build universal release APK (debug-signed fallback)
+        run: flutter build apk --release
+
+      - name: Checksums
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk syncthing-flow-${{ github.ref_name }}-universal-release.apk
+          sha256sum syncthing-flow-${{ github.ref_name }}-universal-release.apk > SHA256SUMS-ci.txt
+          cat SHA256SUMS-ci.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk-gate-evidence
+          path: |
+            syncthing-flow-${{ github.ref_name }}-universal-release.apk
+            SHA256SUMS-ci.txt

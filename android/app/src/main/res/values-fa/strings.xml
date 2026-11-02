@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.10.0 (WS5): Persian strings for the engine foreground-service
+     notifications. Technical/engine material stays English by design;
+     only the human-facing status lines are translated. -->
+<resources>
+    <string name="notification_title">Syncthing Flow</string>
+    <string name="notification_channel_name">وضعیت موتور</string>
+    <string name="engine_state_init">در حال آماده‌سازی…</string>
+    <string name="engine_state_starting">راه‌اندازی موتور همگام‌سازی…</string>
+    <string name="engine_state_active">موتور همگام‌سازی در حال اجراست</string>
+    <string name="engine_state_disabled">موتور همگام‌سازی متوقف است</string>
+    <string name="engine_state_error">خطای موتور همگام‌سازی</string>
+
+    <!-- v1.11.0 (WS-A): اعداد همیشه لاتین می‌مانند (قاعده مالک: بدون ارقام فارسی). -->
+    <string name="notification_live_uptodate">به‌روز %1$d از %2$d</string>
+    <string name="notification_live_rates">↑ %1$s · ↓ %2$s</string>
+    <string name="notification_live_last_sync">آخرین همگام‌سازی %1$s</string>
+    <string name="notification_suspended_wifi">متوقف شد — در انتظار Wi-Fi</string>
+    <string name="notification_suspended_charging">متوقف شد — در انتظار شارژر</string>
+    <string name="notification_suspended_both">متوقف شد — در انتظار Wi-Fi یا شارژر</string>
+    <string name="notification_suspended_manual">همگام‌سازی متوقف است — برای ادامه Resume All را بزنید</string>
+    <string name="action_resume_all">Resume All</string>
+    <string name="action_stop_all">Stop All</string>
+    <string name="action_exit">Exit</string>
+    <string name="events_channel_name">رویدادهای همگام‌سازی</string>
+    <string name="event_sync_completed_title">همگام‌سازی کامل شد</string>
+    <string name="event_sync_completed_text">همگام‌سازی %1$d پوشه به پایان رسید</string>
+    <string name="event_watchdog_title">موتور همگام‌سازی دوباره راه‌اندازی شد</string>
+    <string name="event_watchdog_text">موتور پاسخ نمی‌داد و به‌طور خودکار دوباره راه‌اندازی شد.</string>
+    <string name="event_device_title">دستگاه جدید می‌خواهد متصل شود</string>
+    <string name="event_device_text">دستگاه %1$s در انتظار تأیید است. برای بررسی، Syncthing Flow را باز کنید.</string>
+    <!-- v1.15.0: میان‌برهای لانچر (لمس طولانی آیکون). -->
+    <string name="shortcut_pause_all">توقف همه پوشه‌ها</string>
+    <string name="shortcut_resume_all">از سر گرفتن همه پوشه‌ها</string>
+    <string name="shortcut_add_folder">افزودن پوشه</string>
+</resources>

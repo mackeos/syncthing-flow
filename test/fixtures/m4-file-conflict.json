@@ -1,0 +1,66 @@
+{
+  "availability": [
+    {
+      "id": "HED76RW-SMMZUNA-P5HSPCU-D5J33FX-53ZGGR3-CQTEBBB-HPQHSYV-MRRZAAA",
+      "fromTemporary": false
+    }
+  ],
+  "global": {
+    "blocksHash": "02kEhBPiN/Xlqk2bbjDmNcG/EFLcPGuh9BcLD111yuA=",
+    "deleted": false,
+    "ignored": false,
+    "invalid": false,
+    "localFlags": 0,
+    "modified": "2026-10-13T07:15:41.271649103Z",
+    "modifiedBy": "H7SZUW3",
+    "mustRescan": false,
+    "name": "alpha.sync-conflict-20260101-000000-alpha.txt",
+    "noPermissions": false,
+    "numBlocks": 1,
+    "permissions": "0664",
+    "platform": {
+      "Unix": null,
+      "Windows": null,
+      "Linux": null,
+      "Darwin": null,
+      "FreeBSD": null,
+      "NetBSD": null
+    },
+    "previousBlocksHash": null,
+    "sequence": 25,
+    "size": 17,
+    "type": "FILE_INFO_TYPE_FILE",
+    "version": [
+      "H7SZUW3:1791875741"
+    ]
+  },
+  "local": {
+    "blocksHash": "02kEhBPiN/Xlqk2bbjDmNcG/EFLcPGuh9BcLD111yuA=",
+    "deleted": false,
+    "ignored": false,
+    "invalid": false,
+    "localFlags": 0,
+    "modified": "2026-10-13T07:15:41.271649103Z",
+    "modifiedBy": "H7SZUW3",
+    "mustRescan": false,
+    "name": "alpha.sync-conflict-20260101-000000-alpha.txt",
+    "noPermissions": false,
+    "numBlocks": 1,
+    "permissions": "0664",
+    "platform": {
+      "Unix": null,
+      "Windows": null,
+      "Linux": null,
+      "Darwin": null,
+      "FreeBSD": null,
+      "NetBSD": null
+    },
+    "previousBlocksHash": null,
+    "sequence": 25,
+    "size": 17,
+    "type": "FILE_INFO_TYPE_FILE",
+    "version": [
+      "H7SZUW3:1791875741"
+    ]
+  }
+}
