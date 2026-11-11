@@ -18,10 +18,10 @@ library;
 const String kAppName = 'Syncthing Flow';
 
 /// Human-readable version name; mirrors pubspec.yaml `version:` (name part).
-const String kAppVersion = '1.18.1';
+const String kAppVersion = '1.19.0';
 
 /// Human-readable build number; mirrors pubspec.yaml `version:` (build part).
-const String kAppBuild = '32';
+const String kAppBuild = '33';
 
 /// Single rendered label used in the UI.
 const String kAppVersionLabel = 'v$kAppVersion (build $kAppBuild)';

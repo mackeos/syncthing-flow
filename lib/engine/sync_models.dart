@@ -571,6 +571,8 @@ class DeviceConfig {
     this.autoAcceptFolders = false,
     this.maxSendKbps = 0,
     this.maxRecvKbps = 0,
+    this.allowedNetworks = const [],
+    this.untrusted = false,
   });
 
   final String deviceId;
@@ -591,12 +593,51 @@ class DeviceConfig {
   final int maxSendKbps;
   final int maxRecvKbps;
 
+  /// v1.19.0: CIDR networks the device may connect from (engine v2 field
+  /// `allowedNetworks`; empty = no restriction). Live-verified on v2.1.7:
+  /// flat string list at the device top level, PATCH round-trips exact.
+  final List<String> allowedNetworks;
+
+  /// v1.19.0: engine v2 `untrusted` flag — a device the user does not trust
+  /// (its folder introductions/proposals demand explicit approval). Default
+  /// false matches the engine default.
+  final bool untrusted;
+
+  /// v1.19.0 fix (device-reported F1 in FEATURE-GAP-ANALYSIS.md): the ONLY
+  /// safe way to flip [paused] outside the full edit form. The pause paths
+  /// used to rebuild a bare DeviceConfig, whose constructor defaults (caps
+  /// 0/0, allowedNetworks [], untrusted false) rode the always-complete
+  /// PATCH body and silently wiped whatever the user had configured. Every
+  /// field is carried verbatim; only the overridden value changes.
+  DeviceConfig copyWith({bool? paused}) {
+    return DeviceConfig(
+      deviceId: deviceId,
+      name: name,
+      addresses: addresses,
+      paused: paused ?? this.paused,
+      compression: compression,
+      introducer: introducer,
+      autoAcceptFolders: autoAcceptFolders,
+      maxSendKbps: maxSendKbps,
+      maxRecvKbps: maxRecvKbps,
+      allowedNetworks: allowedNetworks,
+      untrusted: untrusted,
+    );
+  }
+
   static DeviceConfig fromJson(Map<String, Object?> json) {
     final addresses = <String>[];
     final rawAddresses = json['addresses'];
     if (rawAddresses is List) {
       for (final a in rawAddresses) {
         if (a is String) addresses.add(a);
+      }
+    }
+    final allowedNetworks = <String>[];
+    final rawNetworks = json['allowedNetworks'];
+    if (rawNetworks is List) {
+      for (final n in rawNetworks) {
+        if (n is String) allowedNetworks.add(n);
       }
     }
     return DeviceConfig(
@@ -613,6 +654,8 @@ class DeviceConfig {
       maxRecvKbps: json['maxRecvKbps'] is num
           ? (json['maxRecvKbps'] as num).toInt()
           : 0,
+      allowedNetworks: allowedNetworks,
+      untrusted: json['untrusted'] == true,
     );
   }
 
@@ -628,9 +671,13 @@ class DeviceConfig {
         'paused': paused,
         'maxSendKbps': maxSendKbps,
         'maxRecvKbps': maxRecvKbps,
+        'allowedNetworks': allowedNetworks,
+        'untrusted': untrusted,
       };
 
-  /// Body for PATCH /rest/config/devices/{id} (partial; verified).
+  /// Body for PATCH /rest/config/devices/{id} (partial; verified: provided
+  /// fields overwrite, omitted fields keep their engine values — which is
+  /// why every caller MUST carry the full current state; see [copyWith]).
   Map<String, Object?> toPatchJson() => {
         'name': name,
         'addresses': addresses,
@@ -640,6 +687,8 @@ class DeviceConfig {
         'paused': paused,
         'maxSendKbps': maxSendKbps,
         'maxRecvKbps': maxRecvKbps,
+        'allowedNetworks': allowedNetworks,
+        'untrusted': untrusted,
       };
 }
 

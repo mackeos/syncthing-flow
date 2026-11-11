@@ -137,7 +137,13 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('SECRET CONTENT'), findsNothing);
+    expect(find.text('SECRET CONTENT'), findsOneWidget,
+        reason: 'v1.19.0: the child stays MOUNTED under the overlay — '
+            'the old swap disposed it here');
+    expect(find.byWidgetPredicate(
+        (w) => w is ModalBarrier && w.dismissible == false), findsNWidgets(2),
+        reason: 'the gate barrier sits above the child (the second '
+            'non-dismissible barrier is the home route\'s own)');
     expect(find.text('Unlock'), findsOneWidget);
     expect(find.text('Locked'), findsOneWidget);
 
@@ -145,6 +151,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('SECRET CONTENT'), findsOneWidget);
+    expect(find.text('Locked'), findsNothing);
     expect(auth.authCalls, 1);
   });
 
@@ -167,8 +174,12 @@ void main() {
     await tester.tap(find.text('Unlock'));
     await tester.pumpAndSettle();
 
-    expect(find.text('SECRET CONTENT'), findsNothing);
+    expect(find.text('SECRET CONTENT'), findsOneWidget,
+        reason: 'the child stays mounted under the overlay (v1.19.0) — '
+            'covered by the gate barrier');
     expect(find.text('Unlock'), findsOneWidget);
+    expect(find.text('Locked'), findsOneWidget,
+        reason: 'a failed check keeps the gate up');
   });
 
   testWidgets('gate: disabled controller never renders the lock screen',

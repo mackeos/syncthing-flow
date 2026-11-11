@@ -614,6 +614,30 @@ abstract class AppLocalizations {
   /// **'Folders shared by this device are accepted automatically, without asking (engine autoAcceptFolders).'**
   String get deviceAutoAcceptSubtitle;
 
+  /// No description provided for @deviceAllowedNetworksLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed networks'**
+  String get deviceAllowedNetworksLabel;
+
+  /// No description provided for @deviceAllowedNetworksHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Comma-separated CIDR list, e.g. 192.168.0.0/16. Empty = connect from any network (engine allowedNetworks).'**
+  String get deviceAllowedNetworksHelper;
+
+  /// No description provided for @deviceUntrustedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Untrusted device'**
+  String get deviceUntrustedTitle;
+
+  /// No description provided for @deviceUntrustedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this device as untrusted — its introductions and folder proposals require explicit approval (engine untrusted).'**
+  String get deviceUntrustedSubtitle;
+
   /// No description provided for @deviceFormSaveChanges.
   ///
   /// In en, this message translates to:

@@ -95,17 +95,9 @@ class DevicesScreen extends StatelessWidget {
     final failures = <String>[];
     for (final device in targets) {
       try {
-        await config.updateDevice(
-          DeviceConfig(
-            deviceId: device.deviceId,
-            name: device.name,
-            addresses: device.addresses,
-            paused: paused,
-            compression: device.compression,
-            introducer: device.introducer,
-            autoAcceptFolders: device.autoAcceptFolders,
-          ),
-        );
+        // v1.19.0 (F1): copyWith carries every configured field through the
+        // PATCH — the bare constructor wiped caps/allowedNetworks/untrusted.
+        await config.updateDevice(device.copyWith(paused: paused));
       } catch (e) {
         failures.add('${device.name.isEmpty ? device.deviceId.substring(0, 7) : device.name}: $e');
       }
@@ -210,17 +202,9 @@ class DevicesScreen extends StatelessWidget {
       return;
     }
     final l10n = AppLocalizations.of(context);
-    final result = await config.updateDevice(
-      DeviceConfig(
-        deviceId: device.deviceId,
-        name: device.name,
-        addresses: device.addresses,
-        paused: !device.paused,
-        compression: device.compression,
-        introducer: device.introducer,
-        autoAcceptFolders: device.autoAcceptFolders,
-      ),
-    );
+    // v1.19.0 (F1): copyWith carries every configured field through the
+    // PATCH — the bare constructor wiped caps/allowedNetworks/untrusted.
+    final result = await config.updateDevice(device.copyWith(paused: !device.paused));
     if (!context.mounted) return;
     if (result.isFailed) {
       await showOperationError(context, operation: l10n.deviceUpdatingOperation, error: result.error);
@@ -702,6 +686,11 @@ class _DeviceFormSheetState extends State<_DeviceFormSheet> {
   late final TextEditingController _maxRecv;
   late final TextEditingController _maxSend;
 
+  // v1.19.0: engine v2 device fields — CIDR networks restriction + the
+  // untrusted flag (FEATURE-GAP-ANALYSIS.md §4 items 1–2).
+  late final TextEditingController _allowedNetworks;
+  late bool _untrusted;
+
   String? _idError;
   bool _submitting = false;
 
@@ -724,6 +713,9 @@ class _DeviceFormSheetState extends State<_DeviceFormSheet> {
         text: '${existing?.maxRecvKbps ?? 0}');
     _maxSend = TextEditingController(
         text: '${existing?.maxSendKbps ?? 0}');
+    _allowedNetworks = TextEditingController(
+        text: existing?.allowedNetworks.join(', ') ?? '');
+    _untrusted = existing?.untrusted ?? false;
   }
 
   @override
@@ -733,6 +725,7 @@ class _DeviceFormSheetState extends State<_DeviceFormSheet> {
     _addresses.dispose();
     _maxRecv.dispose();
     _maxSend.dispose();
+    _allowedNetworks.dispose();
     super.dispose();
   }
 
@@ -781,6 +774,19 @@ class _DeviceFormSheetState extends State<_DeviceFormSheet> {
         .toList();
   }
 
+  /// v1.19.0: comma-separated CIDR list → engine string list. An empty
+  /// field means no network restriction (honest default, matches the
+  /// engine's empty-list semantics).
+  List<String> _parseAllowedNetworks() {
+    final raw = _allowedNetworks.text.trim();
+    if (raw.isEmpty) return const [];
+    return raw
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+  }
+
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context);
     final id = _id.text.trim();
@@ -806,6 +812,8 @@ class _DeviceFormSheetState extends State<_DeviceFormSheet> {
       paused: _isEdit ? widget.existing!.paused : false,
       maxRecvKbps: _bandwidthFromForm(_maxRecv),
       maxSendKbps: _bandwidthFromForm(_maxSend),
+      allowedNetworks: _parseAllowedNetworks(),
+      untrusted: _untrusted,
     );
     final MutationResult result;
     if (_isEdit) {
@@ -956,6 +964,29 @@ class _DeviceFormSheetState extends State<_DeviceFormSheet> {
               ),
               value: _autoAcceptFolders,
               onChanged: (v) => setState(() => _autoAcceptFolders = v),
+            ),
+            // ---- v1.19.0: allowed networks + untrusted (engine v2 fields)
+            TextField(
+              // v1.10.0 (WS3 rule): inputs stay LTR.
+              textDirection: TextDirection.ltr,
+              controller: _allowedNetworks,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: InputDecoration(
+                labelText: l10n.deviceAllowedNetworksLabel,
+                helperText: l10n.deviceAllowedNetworksHelper,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.deviceUntrustedTitle),
+              subtitle: Text(
+                l10n.deviceUntrustedSubtitle,
+              ),
+              value: _untrusted,
+              onChanged: (v) => setState(() => _untrusted = v),
             ),
             const SizedBox(height: 12),
             FilledButton(

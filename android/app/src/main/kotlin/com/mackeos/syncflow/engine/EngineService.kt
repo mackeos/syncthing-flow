@@ -430,6 +430,12 @@ class EngineService : Service() {
      * aggregate (v1.11.0). Nothing here invents values: until the first
      * successful poll the notification shows the plain running line, and a
      * suspension reason (condition or manual pause) always wins.
+     *
+     * v1.19.0 (device request): the UL/DL rates ride along in every
+     * polled state — including zero folders configured, where the
+     * connections deltas are still real data — so the shade always carries
+     * the same speed pair as the dashboard. Only the pre-first-poll window
+     * falls back to the plain running line.
      */
     private fun activeText(state: EngineManager.EngineState): String {
         val live = lastLive
@@ -443,21 +449,25 @@ class EngineService : Service() {
             }
             return reason
         }
-        if (live == null || live.totalFolders == 0) {
+        if (live == null) {
             return getString(R.string.engine_state_active)
         }
-        val parts = mutableListOf(
+        val parts = mutableListOf<String>()
+        if (live.totalFolders > 0) {
+            parts.add(
+                getString(
+                    R.string.notification_live_uptodate,
+                    live.upToDate, live.totalFolders,
+                ),
+            )
+        }
+        parts.add(
             getString(
-                R.string.notification_live_uptodate,
-                live.upToDate, live.totalFolders,
+                R.string.notification_live_rates,
+                formatRate(live.outRateBytesPerSecond),
+                formatRate(live.inRateBytesPerSecond),
             ),
         )
-        val rates = getString(
-            R.string.notification_live_rates,
-            formatRate(live.outRateBytesPerSecond),
-            formatRate(live.inRateBytesPerSecond),
-        )
-        parts.add(rates)
         StatusPoller.formatLastSync(live.lastSyncAtMillis)?.let {
             parts.add(getString(R.string.notification_live_last_sync, it))
         }

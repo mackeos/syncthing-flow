@@ -1,3 +1,46 @@
+## v1.19.0+33 — 2026-11-07
+
+### Fixed — the app no longer forgets the engine after an unlock
+- **Coming back to the app showed the engine as stopped with empty Devices
+  and Folders, while the engine was actually running.** With the app lock
+  enabled, backgrounding the app swapped the whole navigator out for the
+  lock screen; unlocking rebuilt it from scratch, and the rebuilt state
+  machine missed the "engine already running" handshake — the REST
+  authentication state never reached `authenticated`, so the dashboard and
+  both list screens stayed empty. The lock screen is now an overlay: the
+  app underneath never rebuilds, and the "already running at startup" path
+  performs the same REST handshake as a normal engine transition (this also
+  heals the reboot-resume path). Reproduced with a real device report and
+  covered by regression tests.
+
+### Fixed — pausing a device no longer erases its limits
+- Pausing/resuming a device (or Pause All / Resume All) silently reset its
+  transfer caps, allowed networks and trust flag, because the pause action
+  rebuilt the device record from defaults. The pause now carries every
+  configured value through; regression-tested.
+
+### Added — device form: allowed networks and untrusted flag
+- The device form grows the two engine-v2 fields: **allowed networks** (a
+  CIDR list restricting where the device may connect from) and the
+  **untrusted** flag (its introductions and folder proposals require
+  explicit approval). Both are live-verified against the pinned engine
+  v2.1.7 and localized (English + Persian).
+
+### Improved — the status notification carries live speeds always
+- The notification now shows the UL/DL speed pair whenever a status poll
+  has succeeded — including when no folders are configured — instead of
+  only alongside the folder count. Values stay honest: nothing is shown
+  before the first successful poll.
+
+### Changed — shorter shade text
+- "Synchronization engine running" is now "Sync engine running" (Persian
+  shortened to match).
+
+### Documented — deliberate non-features
+- The app never prompts about usage reporting; the engine's reporting
+  stays off unless edited through the raw-config editor (recorded as
+  decision D33).
+
 ## v1.18.1+32 — 2026-10-30
 
 ### Fixed — the app lock is now actually reachable

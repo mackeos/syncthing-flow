@@ -428,10 +428,23 @@ class _HomeState extends State<_Home> with WidgetsBindingObserver {
 
 
 /// v1.18.0: the app lock gate. Renders an opaque lock screen ABOVE [child]
-/// (the navigator) while the controller is enabled and locked — the shell,
-/// its navigation state, and the engine stay alive underneath. The unlock
+/// (the navigator) while the controller is enabled and locked. The unlock
 /// button runs one device-credential check through the controller's
 /// authenticator seam.
+///
+/// v1.19.0 fix (device-reported): the gate used to SWAP [child] out for the
+/// lock screen while locked, which UNMOUNTED the navigator — the shell, its
+/// navigation state and every controller below were disposed, and the
+/// post-unlock remount re-bootstrapped against an already-running engine.
+/// That remount path skipped the engine's REST handshake (the `active →
+/// refreshRestInfo()` transition only fired on stream events, never on the
+/// bootstrap state pull), so the app came back showing the engine as stopped
+/// with empty Devices/Folders while the engine itself kept running. The
+/// gate is now an OVERLAY: [child] stays mounted at all times, and the lock
+/// screen stacks on top behind a non-dismissible barrier, restoring the
+/// behavior the original doc comment promised. A hardware back press while
+/// locked may pop an invisible route underneath — harmless, and the lock
+/// itself is unaffected.
 class AppLockGate extends StatelessWidget {
   const AppLockGate({
     super.key,
@@ -447,8 +460,20 @@ class AppLockGate extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        if (!controller.enabled || !controller.locked) return child;
-        return _LockScreen(controller: controller);
+        final locked = controller.enabled && controller.locked;
+        // The navigator stays mounted in BOTH states (v1.19.0: never swap it
+        // out — see the class comment for the device-reported regression).
+        return Stack(
+          children: [
+            child,
+            if (locked) ...[
+              // Blocks pointers and semantics for everything underneath;
+              // the lock screen on top still receives its own events.
+              const ModalBarrier(dismissible: false),
+              Positioned.fill(child: _LockScreen(controller: controller)),
+            ],
+          ],
+        );
       },
     );
   }

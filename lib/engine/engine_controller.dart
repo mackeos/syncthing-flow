@@ -86,6 +86,15 @@ class EngineController extends ChangeNotifier {
       _certPin = await bridge.getCertFingerprint();
       _rebuildRestClient();
       bootstrapError = null;
+      // v1.19.0 fix (device-reported): an engine ALREADY RUNNING at
+      // bootstrap must drive the same REST handshake a stream transition
+      // does — otherwise restAuthState stays notChecked and the
+      // dashboard/config controllers never load, showing a running engine
+      // as stopped with empty Devices/Folders. Runs here (not inside
+      // _subscribe) so the REST client already exists.
+      if (engineState.status == EngineStatus.active) {
+        await refreshRestInfo();
+      }
     } catch (e) {
       bootstrapError = e.toString();
     }
@@ -184,6 +193,12 @@ class EngineController extends ChangeNotifier {
         onboardingRequired = false;
         bootstrapError = null;
         changed = true;
+        // v1.19.0: same already-running handshake as bootstrap() — the
+        // config can appear while the engine is already serving (import,
+        // boot resume), and the stream will not replay a transition.
+        if (engineState.status == EngineStatus.active) {
+          await refreshRestInfo();
+        }
       }
       if (changed) _notify();
     } on Object catch (_) {
@@ -225,6 +240,8 @@ class EngineController extends ChangeNotifier {
       },
     );
     engineState = await bridge.getEngineState();
+    // Note: the already-running handshake lives at the end of bootstrap()
+    // and refreshBootstrapInfo(), AFTER the REST client exists — not here.
   }
 
   void _onEngineState(EngineSnapshot snapshot) {

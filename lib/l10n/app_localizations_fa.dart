@@ -293,6 +293,20 @@ class AppLocalizationsFa extends AppLocalizations {
       'پوشه‌هایی که این دستگاه به اشتراک می‌گذارد به‌طور خودکار و بدون پرسش پذیرفته می‌شوند (گزینهٔ autoAcceptFolders موتور).';
 
   @override
+  String get deviceAllowedNetworksLabel => 'شبکه‌های مجاز';
+
+  @override
+  String get deviceAllowedNetworksHelper =>
+      'فهرست CIDR جداشده با ویرگول، مثلاً 192.168.0.0/16. خالی = اتصال از هر شبکه‌ای (گزینهٔ allowedNetworks موتور).';
+
+  @override
+  String get deviceUntrustedTitle => 'دستگاه نامورد اعتماد';
+
+  @override
+  String get deviceUntrustedSubtitle =>
+      'این دستگاه را نامورد اعتماد علامت بزن — معرفی‌ها و پیشنهاد پوشه‌های آن نیازمند تأیید صریح است (گزینهٔ untrusted موتور).';
+
+  @override
   String get deviceFormSaveChanges => 'ذخیرهٔ تغییرات';
 
   @override

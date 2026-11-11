@@ -126,6 +126,7 @@ per UX/feature round. Full release notes live in
 | v1.17.0+29 | 2026-10-30 | Rescan knobs (watcher delay, min free disk), per-device KiB/s caps, always-on Advanced summary, licenses Core header |
 | v1.18.0+31 | 2026-10-30 | Phase-R readiness — app lock (device credentials), verbatim licenses header, About rhythm, privacy statement, D30 release-signing rotation, update-feed go-live fixture |
 | v1.18.1+32 | 2026-10-31 | Field-fix train — app-lock Settings row wired end-to-end, GUI-access transient-refusal self-heal, Libraries licenses header parallel to Core |
+| v1.19.0+33 | 2026-11-07 | Correctness train — app-lock overlay gate + already-running REST handshake (device-reported engine-forgotten bug), pause/resume field preservation (F1), device form allowedNetworks + untrusted (live-verified on v2.1.7), shade UL/DL rates always-on, "Sync engine running" string, D33 usage-reporting ruling |
 
 ## Public roadmap (post-v1.18.0)
 

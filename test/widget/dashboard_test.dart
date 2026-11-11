@@ -88,6 +88,16 @@ class _FakeBridge extends EngineBridge {
 
 int _scanPosts = 0;
 
+/// Same bridge with a STARTING state pull: the v1.19.0 already-running
+/// handshake only fires for ACTIVE, so tests that script their own
+/// dashboard snapshots (and cannot dispose fake-async poll timers) use
+/// this to keep the pre-handshake world (v1.18.1 convention).
+class _StartingBridge extends _FakeBridge {
+  @override
+  Future<EngineSnapshot> getEngineState() async =>
+      const EngineSnapshot(status: EngineStatus.starting);
+}
+
 Future<http.Response> _route(http.Request req) async {
   switch (req.url.path) {
     case '/rest/noauth/health':
@@ -110,6 +120,21 @@ Future<http.Response> _route(http.Request req) async {
         return http.Response('', 200);
       }
       return http.Response('method not allowed', 405);
+    // v1.19.0: the already-running handshake authenticates at bootstrap,
+    // so the dashboard poll cycle runs in this test — serve the full poll
+    // surface (byte totals identical to the old hand-scripted snapshot).
+    case '/rest/system/connections':
+      return http.Response(
+        '{"total":{"inBytesTotal":12582912,"outBytesTotal":5242880},'
+        '"connections":{}}',
+        200,
+      );
+    case '/rest/config/folders':
+      return http.Response('[]', 200);
+    case '/rest/config/devices':
+      return http.Response('[]', 200);
+    case '/rest/events':
+      return http.Response('[]', 200);
     default:
       return http.Response('not found', 404);
   }
@@ -194,8 +219,29 @@ void main() {
 
   testWidgets('home shows the ONE-ROW transfer panel (download/upload/uptime) '
       'and the uptime ticks smoothly instead of jumping', (tester) async {
+    // ACTIVE bridge on purpose: the uptime column gates on engineActive.
+    // The client's health endpoint deliberately fails, so the v1.19.0
+    // already-running handshake fails honestly and the poll cycle never
+    // arms — the hand-scripted snapshot stays authoritative and the fake
+    // wall clock stays the only time source (the real-clock anchors a live
+    // poll refreshes would make the interpolated 45s assertion flaky).
     final bridge = _FakeBridge();
-    final controller = _engine(bridge);
+    final controller = EngineController(
+      bridge: bridge,
+      clientFactory: ({required guiAddress, required apiKey,
+          pinnedCertSha256}) =>
+          SyncthingRestClient(
+            guiAddress: guiAddress,
+            apiKey: apiKey,
+            pinnedCertSha256: pinnedCertSha256,
+            client: MockClient((req) async {
+              if (req.url.path == '/rest/noauth/health') {
+                return http.Response('{"status":"unavailable"}', 503);
+              }
+              return _route(req);
+            }),
+          ),
+    );
     await controller.bootstrap();
 
     final dashboard = DashboardController(engine: controller)
@@ -242,7 +288,7 @@ void main() {
 
   testWidgets('engine read failures render ABOVE the transfer panel '
       'without moving anything', (tester) async {
-    final bridge = _FakeBridge();
+    final bridge = _StartingBridge();
     final controller = _engine(bridge);
     await controller.bootstrap();
 
@@ -361,7 +407,7 @@ void main() {
   testWidgets('Rescan all folders POSTs /rest/db/scan per folder and '
       'reports honestly', (tester) async {
     _scanPosts = 0;
-    final bridge = _FakeBridge();
+    final bridge = _StartingBridge();
     final controller = _engine(bridge);
     await controller.bootstrap();
 
@@ -442,7 +488,7 @@ void main() {
 
   testWidgets('recent activity opens from the app bar like connection details',
       (tester) async {
-    final bridge = _FakeBridge();
+    final bridge = _StartingBridge();
     final controller = _engine(bridge);
     await controller.bootstrap();
 

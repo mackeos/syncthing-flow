@@ -293,6 +293,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Folders shared by this device are accepted automatically, without asking (engine autoAcceptFolders).';
 
   @override
+  String get deviceAllowedNetworksLabel => 'Allowed networks';
+
+  @override
+  String get deviceAllowedNetworksHelper =>
+      'Comma-separated CIDR list, e.g. 192.168.0.0/16. Empty = connect from any network (engine allowedNetworks).';
+
+  @override
+  String get deviceUntrustedTitle => 'Untrusted device';
+
+  @override
+  String get deviceUntrustedSubtitle =>
+      'Mark this device as untrusted — its introductions and folder proposals require explicit approval (engine untrusted).';
+
+  @override
   String get deviceFormSaveChanges => 'Save changes';
 
   @override

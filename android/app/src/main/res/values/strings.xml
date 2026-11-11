@@ -4,7 +4,7 @@
     <string name="notification_channel_name">Engine status</string>
     <string name="engine_state_init">Preparing…</string>
     <string name="engine_state_starting">Starting sync engine…</string>
-    <string name="engine_state_active">Synchronization engine running</string>
+    <string name="engine_state_active">Sync engine running</string>
     <string name="engine_state_disabled">Sync engine stopped</string>
     <string name="engine_state_error">Sync engine error</string>
 

@@ -96,6 +96,10 @@ const Map<String, String> kFlowStringCatalog = {
   'deviceIntroducerSubtitle': 'This device may introduce us to other devices it knows.',
   'deviceAutoAcceptTitle': 'Always accept folders',
   'deviceAutoAcceptSubtitle': 'Folders shared by this device are accepted automatically, without asking (engine autoAcceptFolders).',
+  'deviceAllowedNetworksLabel': 'Allowed networks',
+  'deviceAllowedNetworksHelper': 'Comma-separated CIDR list, e.g. 192.168.0.0/16. Empty = connect from any network (engine allowedNetworks).',
+  'deviceUntrustedTitle': 'Untrusted device',
+  'deviceUntrustedSubtitle': 'Mark this device as untrusted — its introductions and folder proposals require explicit approval (engine untrusted).',
   'deviceFormSaveChanges': 'Save changes',
   'deviceSavingOperation': 'Saving device',
   'deviceAddingOperation': 'Adding device',
@@ -1005,6 +1009,18 @@ class MappedAppLocalizations extends AppLocalizations {
 
   @override
   String get deviceAutoAcceptSubtitle => _plain('deviceAutoAcceptSubtitle', mapFallback.deviceAutoAcceptSubtitle);
+
+  @override
+  String get deviceAllowedNetworksLabel => _plain('deviceAllowedNetworksLabel', mapFallback.deviceAllowedNetworksLabel);
+
+  @override
+  String get deviceAllowedNetworksHelper => _plain('deviceAllowedNetworksHelper', mapFallback.deviceAllowedNetworksHelper);
+
+  @override
+  String get deviceUntrustedTitle => _plain('deviceUntrustedTitle', mapFallback.deviceUntrustedTitle);
+
+  @override
+  String get deviceUntrustedSubtitle => _plain('deviceUntrustedSubtitle', mapFallback.deviceUntrustedSubtitle);
 
   @override
   String get deviceFormSaveChanges => _plain('deviceFormSaveChanges', mapFallback.deviceFormSaveChanges);

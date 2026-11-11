@@ -7,7 +7,7 @@
     <string name="notification_channel_name">وضعیت موتور</string>
     <string name="engine_state_init">در حال آماده‌سازی…</string>
     <string name="engine_state_starting">راه‌اندازی موتور همگام‌سازی…</string>
-    <string name="engine_state_active">موتور همگام‌سازی در حال اجراست</string>
+    <string name="engine_state_active">موتور همگام‌سازی فعال است</string>
     <string name="engine_state_disabled">موتور همگام‌سازی متوقف است</string>
     <string name="engine_state_error">خطای موتور همگام‌سازی</string>
 

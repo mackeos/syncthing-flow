@@ -115,13 +115,13 @@ class _FakeClient extends http.BaseClient {
 Map<String, Object?> _newerRelease() => {
       // The fake feed must stay ONE STEP AHEAD of kAppVersion — it rides
       // the release train (bumped from v1.18.0 when 1.18.0 ships).
-      'tag_name': 'v1.19.0',
-      'name': 'Syncthing Flow v1.19.0',
+      'tag_name': 'v1.20.0',
+      'name': 'Syncthing Flow v1.20.0',
       'published_at': '2026-10-31T00:00:00Z',
       'body': '## Notes\n- Web GUI in-app',
       'assets': [
         {
-          'name': 'syncthing-flow-v1.19.032-universal-release.apk',
+          'name': 'syncthing-flow-v1.20.032-universal-release.apk',
           'browser_download_url': 'https://example.com/apk',
           'digest': 'sha256:cafebabe',
         },
@@ -222,8 +222,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Update available'), findsOneWidget);
-    expect(find.text('v1.19.0'), findsOneWidget);
-    expect(find.text('Syncthing Flow v1.19.0'), findsOneWidget);
+    expect(find.text('v1.20.0'), findsOneWidget);
+    expect(find.text('Syncthing Flow v1.20.0'), findsOneWidget);
     expect(find.text('Released 2026-10-31'), findsOneWidget);
     expect(find.text('cafebabe'), findsOneWidget);
     expect(find.textContaining('Web GUI in-app'), findsOneWidget);
@@ -234,7 +234,7 @@ void main() {
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     // The About button reflects the found update.
-    expect(find.text('v1.19.0 available'), findsOneWidget);
+    expect(find.text('v1.20.0 available'), findsOneWidget);
     // And the outcome persisted for the next start.
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getInt('updates.lastCheckMs'), isNotNull);
@@ -298,7 +298,7 @@ void main() {
 
     expect(client.requests, isNotEmpty,
         reason: 'enabled + overdue → the silent check ran');
-    expect(find.text('v1.19.0 available'), findsOneWidget,
+    expect(find.text('v1.20.0 available'), findsOneWidget,
         reason: 'the button reflects the auto-found update');
     expect(find.text('Update available'), findsNothing,
         reason: 'the auto-check never pops a dialog');
@@ -328,7 +328,7 @@ void main() {
       (tester) async {
     final state = PersistedUpdateState(
       result: const UpdateCheckResult(
-        feed: UpdateFeedInfo(version: '1.19.0'),
+        feed: UpdateFeedInfo(version: '1.20.0'),
         isNewer: true,
         elapsedMs: 0,
       ),
@@ -343,7 +343,7 @@ void main() {
     await _pump(tester, engine, checker: UpdateChecker(client: client));
     await _scrollToUpdateButton(tester, anchor: 'Changelog');
 
-    expect(find.text('v1.19.0 available'), findsOneWidget);
+    expect(find.text('v1.20.0 available'), findsOneWidget);
     expect(client.requests, isEmpty,
         reason: 'restored state needs no network');
   });

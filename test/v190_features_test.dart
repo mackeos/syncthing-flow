@@ -95,6 +95,15 @@ class _FakeBridge extends EngineBridge {
   Future<String> getWebGuiUrl() async => 'https://127.0.0.1:8384';
 }
 
+/// Same bridge with a STARTING state pull: the already-running handshake
+/// (v1.19.0) only fires for ACTIVE, so UI-only tests that must not arm the
+/// controllers' poll timers use this (v1.18.1 convention).
+class _StartingBridge extends _FakeBridge {
+  @override
+  Future<EngineSnapshot> getEngineState() async =>
+      const EngineSnapshot(status: EngineStatus.starting);
+}
+
 http.Response _ok(Object? body) =>
     http.Response(json.encode(body), 200, headers: {
       'content-type': 'application/json',
@@ -504,8 +513,13 @@ void main() {
       ..setMode(ThemeModePref.dark)
       ..setDarkPalette('abyss');
 
+    // STARTING, not ACTIVE, deliberately (the v1.18.1 convention): an
+    // active+authenticated engine arms the dashboard/config poll timers at
+    // construction, and fake-async timers cannot be canceled from
+    // addTearDown — the zone has already closed by then. This test pins the
+    // living-mark palette ink, not the engine lifecycle.
     final engine = EngineController(
-      bridge: _FakeBridge(),
+      bridge: _StartingBridge(),
       clientFactory: ({
         required guiAddress,
         required apiKey,
