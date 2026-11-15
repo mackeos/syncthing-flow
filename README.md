@@ -29,7 +29,6 @@
   <img src="https://img.shields.io/badge/Flutter-3.47.7-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
 </p>
 
-html
 <p align="center">
   <a href="https://github.com/mackeos/syncthing-flow/releases/latest"><strong>Download</strong></a>
   ·
