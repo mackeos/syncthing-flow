@@ -1,6 +1,12 @@
 # Syncthing Flow
 
 <p align="center">
+  <img src="assets/branding/logo1.gif"
+       width="140"
+       alt="Syncthing Flow" />
+</p>
+
+<p align="center">
   <strong>A modern, independent Android client for Syncthing.</strong>
   <br />
   <sub>The real Syncthing engine. A native Android experience. No compromises.</sub>
@@ -23,13 +29,17 @@
   <img src="https://img.shields.io/badge/Flutter-3.47.7-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
 </p>
 
+html
 <p align="center">
   <a href="https://github.com/mackeos/syncthing-flow/releases/latest"><strong>Download</strong></a>
   ·
   <a href="https://github.com/mackeos/syncthing-flow/issues">Report a bug</a>
   ·
   <a href="https://github.com/mackeos/syncthing-flow/discussions">Discussions</a>
+  ·
+  <a href="docs/DONATIONS.md">Support</a>
 </p>
+
 
 ---
 
